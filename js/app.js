@@ -2447,33 +2447,77 @@ async function ladeVersatz(lat, lon) {
      Stunden alter, noch auf ICON gelernter Versatz würde sonst auf die
      neue Grundlage angewandt. */
   const key = `wf.versatz3:${lat.toFixed(2)},${lon.toFixed(2)}`;
-  try {
-    const alt = store.get(key, null);
-    // Einmal am Tag reicht — der Versatz wandert über Wochen, nicht Stunden
-    if (alt && Date.now() - alt.stand < 20 * 3600e3) { ortsVersatz = alt; return; }
-  } catch {}
+  let alt = null;
+  try { alt = store.get(key, null); } catch {}
+  const alter = alt?.stand ? Date.now() - alt.stand : Infinity;
+  // Einmal am Tag reicht — der Versatz wandert über Wochen, nicht Stunden
+  if (alter < 20 * 3600e3) { ortsVersatz = alt; return; }
 
+  /* Erneuern, ohne die Anzeige aufzuhalten. Am 09.12.2026 hing der Dienst für
+     frühere Modellläufe fast eine Minute — und so lange stand die ganze App
+     auf „lädt…", obwohl die Vorhersage längst da war. Deshalb: Gibt es einen
+     Versatz aus den letzten zwei Wochen, gilt er weiter; der neue wird nur
+     abgelegt und greift beim nächsten Abruf. Nur ganz ohne Vorrat wird kurz
+     gewartet. */
+  if (versatzLaeuft?.key !== key) {
+    const p = versatzBerechnen(lat, lon, key).finally(() => {
+      if (versatzLaeuft?.p === p) versatzLaeuft = null;
+    });
+    versatzLaeuft = { key, p };
+  }
+  const neu = versatzLaeuft.p;
+  if (alter < 14 * 86400e3) {
+    ortsVersatz = alt;
+    neu.catch(e => console.warn('Ortskorrektur:', e.message));
+    return;
+  }
+  try {
+    ortsVersatz = await mitFrist(neu, 4000);
+  } catch (e) {
+    console.warn('Ortskorrektur:', e.message);
+    ortsVersatz = null;
+  }
+}
+
+/** Ein Abruf je Ort genügt — auch wenn er hängt und der nächste schon ansteht. */
+let versatzLaeuft = null;           // { key, p }
+
+/** JSON holen, aber höchstens `ms` warten. `fetch` kennt von sich aus keine
+    Frist: Hängt ein Dienst, wartet die Anfrage sonst minutenlang. */
+async function jsonMitFrist(url, ms = 20000) {
+  const c = new AbortController();
+  const bremse = setTimeout(() => c.abort(), ms);
+  try {
+    const r = await fetch(url, { signal: c.signal });
+    return r.ok ? await r.json() : null;
+  } finally {
+    clearTimeout(bremse);
+  }
+}
+
+/** Rechnet den Versatz neu und legt ihn ab. `null`, wenn die Messreihe nicht reicht. */
+async function versatzBerechnen(lat, lon, key) {
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${
     String(d.getDate()).padStart(2, '0')}`;
   const heute = new Date(); heute.setHours(0, 0, 0, 0);
   const von = new Date(heute); von.setDate(von.getDate() - VERSATZ_TAGE);
   const bis = new Date(heute); bis.setDate(bis.getDate() - 1);
 
-  try {
+  {
     const [vh, ms] = await Promise.all([
       /* Auf derselben Grundlage lernen, auf der die App anzeigt: dem
          Mittelweg aus sechs Modellen. Ein auf ICON gelernter Versatz passte
          nicht mehr, seit die Temperatur aus dem Mittelweg kommt. */
-      fetch('https://previous-runs-api.open-meteo.com/v1/forecast?' + new URLSearchParams({
+      jsonMitFrist('https://previous-runs-api.open-meteo.com/v1/forecast?' + new URLSearchParams({
         latitude: String(lat), longitude: String(lon), timezone: 'auto',
         hourly: 'temperature_2m_previous_day1',
         models: MODELS.map(m => m.id).join(','),
         past_days: String(VERSATZ_TAGE), forecast_days: '1'
-      })).then(r => (r.ok ? r.json() : null)),
-      fetch(`${BRIGHTSKY}/weather?lat=${lat}&lon=${lon}&date=${iso(von)}&last_date=${iso(bis)}`
-            + `&tz=Europe/Berlin`).then(r => (r.ok ? r.json() : null))
+      })),
+      jsonMitFrist(`${BRIGHTSKY}/weather?lat=${lat}&lon=${lon}&date=${iso(von)}&last_date=${iso(bis)}`
+                   + `&tz=Europe/Berlin`)
     ]);
-    if (!vh?.hourly || !ms?.weather?.length) { ortsVersatz = null; return; }
+    if (!vh?.hourly || !ms?.weather?.length) return null;
 
     const gemessen = new Map();
     for (const w of ms.weather) {
@@ -2501,15 +2545,13 @@ async function ladeVersatz(lat, lon) {
     };
     const bloecke = fehler.map(a => (a.length >= VERSATZ_MIN_PAARE ? mittigWert(a) : 0));
     const paare = fehler.reduce((a, x) => a + x.length, 0);
-    if (paare < 60) { ortsVersatz = null; return; }
+    if (paare < 60) return null;
 
-    ortsVersatz = { bloecke, paare, station: ms.sources?.[0]?.station_name || '',
-                    km: ms.sources?.[0] ? Math.round(ms.sources[0].distance / 1000) : null,
-                    stand: Date.now() };
-    store.set(key, ortsVersatz);
-  } catch (e) {
-    console.warn('Ortskorrektur:', e.message);
-    ortsVersatz = null;
+    const versatz = { bloecke, paare, station: ms.sources?.[0]?.station_name || '',
+                      km: ms.sources?.[0] ? Math.round(ms.sources[0].distance / 1000) : null,
+                      stand: Date.now() };
+    store.set(key, versatz);
+    return versatz;
   }
 }
 
@@ -2617,9 +2659,9 @@ async function ladeRueckblick(lat, lon) {
         });
 
     const [vh, ms, mvh] = await Promise.all([
-      fetch(vorhersageUrl).then(r => (r.ok ? r.json() : null)).catch(() => null),
-      fetch(messUrl).then(r => (r.ok ? r.json() : null)).catch(() => null),
-      fetch(modellUrl).then(r => (r.ok ? r.json() : null)).catch(() => null)
+      jsonMitFrist(vorhersageUrl).catch(() => null),
+      jsonMitFrist(messUrl).catch(() => null),
+      jsonMitFrist(modellUrl).catch(() => null)
     ]);
     if (!vh?.hourly || !ms?.weather?.length) { karte.hidden = true; return; }
 
@@ -7790,7 +7832,7 @@ async function refresh(leise = false) {
       fc = alt.data;
       veraltet = true;
       standAlt = alt.at;
-      warn = await loadWarnings().catch(() => null);
+      warn = await mitFrist(loadWarnings(), 5000).catch(() => null);
       console.warn('Frische Daten nicht erreichbar, zeige Stand von',
         new Date(alt.at).toLocaleTimeString('de-DE'));
     }
