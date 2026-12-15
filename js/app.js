@@ -2435,9 +2435,62 @@ function openRegenSheet() {
    z = −5,50 bzw. −5,95 — an beiden Orten dieselbe Richtung, das ist kein
    Zufallsfund. Der Grund ist einfach: Eine Handvoll Inversionsnächte zieht
    den Mittelwert weg, den Median nicht. */
+/* 15.12.2026 — korrigiert wird nur noch, wenn das Thermometer am Ort steht.
+   Für Tübingen liefert Bright Sky die Temperatur nicht aus Kiebingen (misst
+   nur Regen), sondern aus Hechingen: 17 km weit und 178 m höher. Der gelernte
+   Versatz von rund +1 °C war also kein Modellfehler, sondern der
+   Höhenunterschied — und die App zeigte Tübingen ein Grad zu kalt. Die
+   Zahlen oben sind gegen dieselbe Station gemessen, aus der gelernt wurde;
+   sie belegen deshalb nichts für den Ort selbst.
+
+   Nachgemessen an zehn Stationen der Umgebung, jede einmal als Ort mit
+   eigener Wahrheit, gelernt aus einer der neun anderen (52 Tage mitlaufend,
+   werkzeug/messung/ortskorrektur_hoehe.py), mittlerer Fehler in °C:
+
+                                ohne   aus fremder Station   auf Ortshöhe
+     Höhe ähnlich (< 60 m)      1,08         1,22               1,21
+     60–150 m Unterschied       1,00         1,20               1,12
+     über 150 m                 1,05         1,83               1,31
+
+   Eine fremde Station macht es in jeder Gruppe schlechter als gar keine
+   Korrektur, auch auf die Ortshöhe umgerechnet. Die Tübinger Vorhersage
+   selbst, gegen Metzingen auf gleicher Höhe: 1,22 ohne, 1,43 mit der
+   bisherigen Korrektur. Deshalb: Station weiter als 8 km oder mehr als 60 m
+   höher oder tiefer → es gilt der reine Mittelweg der Modelle. Die Grenzen
+   sind vorsichtig gesetzt, nicht gemessen — zwischen 0 und 16 km gibt es
+   hier keine Stationspaare. */
 const VERSATZ_TAGE = 40;
 const VERSATZ_MIN_PAARE = 8;        // je Block, sonst wird nicht korrigiert
-let ortsVersatz = null;             // { bloecke: [24], tage, station, stand }
+const VERSATZ_MAX_KM = 8;           // weiter weg ist es nicht mehr „der Ort"
+const VERSATZ_MAX_HOEHE = 60;       // Meter Höhenunterschied, ebenso
+const HOEHEN_GRADIENT = 0.0065;     // K je Meter — nur für den Rückblick
+let ortsVersatz = null;             // { bloecke: [6], paare, station, km, stand }
+
+/** Abgelegt wird auch „hier keine Korrektur" (bloecke: null) — sonst würde bei
+    jedem Abruf neu gerechnet. Gerechnet wird aber nur mit echten Blöcken. */
+const nurMitBloecken = (v) => (Array.isArray(v?.bloecke) ? v : null);
+
+/** Welche Station hat die Temperatur wirklich geliefert — und steht sie am Ort?
+    Bright Sky nennt als erste Quelle die nächste Station überhaupt; misst die
+    keine Temperatur, kommt der Wert stillschweigend von einer anderen. */
+function tempQuelle(ms, ortHoehe) {
+  const zahl = new Map();
+  for (const w of ms?.weather || []) {
+    if (w.temperature == null) continue;
+    const id = w.fallback_source_ids?.temperature ?? w.source_id;
+    zahl.set(id, (zahl.get(id) || 0) + 1);
+  }
+  const id = [...zahl].sort((a, b) => b[1] - a[1])[0]?.[0];
+  const s = (ms?.sources || []).find(x => x.id === id);
+  if (!s) return { station: '', km: null, hoeher: null, fern: true, zuschlag: 0 };
+  const km = s.distance != null ? s.distance / 1000 : null;
+  const hoeher = s.height != null && ortHoehe != null ? s.height - ortHoehe : null;
+  const fern = km == null || hoeher == null
+    || km > VERSATZ_MAX_KM || Math.abs(hoeher) > VERSATZ_MAX_HOEHE;
+  return { station: s.station_name || '', km, hoeher, fern,
+           /* So viel wärmer wäre es auf der Höhe des Orts als an der Station */
+           zuschlag: fern && hoeher != null ? HOEHEN_GRADIENT * hoeher : 0 };
+}
 
 /** Vier-Stunden-Blöcke: fein genug für den Tagesgang, grob genug für Zahlen. */
 const versatzBlock = (stunde) => Math.floor(stunde / 4);
@@ -2446,12 +2499,14 @@ async function ladeVersatz(lat, lon) {
   /* Neuer Schlüssel seit der Umstellung auf den Mittelweg: Ein bis zu 20
      Stunden alter, noch auf ICON gelernter Versatz würde sonst auf die
      neue Grundlage angewandt. */
-  const key = `wf.versatz3:${lat.toFixed(2)},${lon.toFixed(2)}`;
+  /* versatz4 seit dem 15.12.2026: Der alte Vorrat stammt für Tübingen aus
+     Hechingen und soll nicht noch bis zu zwei Wochen weitergelten. */
+  const key = `wf.versatz4:${lat.toFixed(2)},${lon.toFixed(2)}`;
   let alt = null;
   try { alt = store.get(key, null); } catch {}
   const alter = alt?.stand ? Date.now() - alt.stand : Infinity;
   // Einmal am Tag reicht — der Versatz wandert über Wochen, nicht Stunden
-  if (alter < 20 * 3600e3) { ortsVersatz = alt; return; }
+  if (alter < 20 * 3600e3) { ortsVersatz = nurMitBloecken(alt); return; }
 
   /* Erneuern, ohne die Anzeige aufzuhalten. Am 09.12.2026 hing der Dienst für
      frühere Modellläufe fast eine Minute — und so lange stand die ganze App
@@ -2467,12 +2522,12 @@ async function ladeVersatz(lat, lon) {
   }
   const neu = versatzLaeuft.p;
   if (alter < 14 * 86400e3) {
-    ortsVersatz = alt;
+    ortsVersatz = nurMitBloecken(alt);
     neu.catch(e => console.warn('Ortskorrektur:', e.message));
     return;
   }
   try {
-    ortsVersatz = await mitFrist(neu, 4000);
+    ortsVersatz = nurMitBloecken(await mitFrist(neu, 4000));
   } catch (e) {
     console.warn('Ortskorrektur:', e.message);
     ortsVersatz = null;
@@ -2495,7 +2550,7 @@ async function jsonMitFrist(url, ms = 20000) {
   }
 }
 
-/** Rechnet den Versatz neu und legt ihn ab. `null`, wenn die Messreihe nicht reicht. */
+/** Rechnet den Versatz neu und legt ihn ab. `null`, wenn ein Abruf leer blieb. */
 async function versatzBerechnen(lat, lon, key) {
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${
     String(d.getDate()).padStart(2, '0')}`;
@@ -2543,12 +2598,16 @@ async function versatzBerechnen(lat, lon, key) {
       const w = [...a].sort((x, y) => x - y);
       return w.length % 2 ? w[(w.length - 1) / 2] : (w[w.length / 2 - 1] + w[w.length / 2]) / 2;
     };
-    const bloecke = fehler.map(a => (a.length >= VERSATZ_MIN_PAARE ? mittigWert(a) : 0));
     const paare = fehler.reduce((a, x) => a + x.length, 0);
-    if (paare < 60) return null;
+    const q = tempQuelle(ms, vh.elevation);
+    /* Zu wenig Messpaare (Ausland) oder das Thermometer steht nicht am Ort:
+       Dann wird nicht korrigiert — und auch das wird abgelegt. */
+    const bloecke = paare < 60 || q.fern ? null
+      : fehler.map(a => (a.length >= VERSATZ_MIN_PAARE ? mittigWert(a) : 0));
 
-    const versatz = { bloecke, paare, station: ms.sources?.[0]?.station_name || '',
-                      km: ms.sources?.[0] ? Math.round(ms.sources[0].distance / 1000) : null,
+    const versatz = { bloecke, paare, station: q.station,
+                      km: q.km != null ? Math.round(q.km) : null,
+                      hoeher: q.hoeher != null ? Math.round(q.hoeher) : null,
                       stand: Date.now() };
     store.set(key, versatz);
     return versatz;
@@ -2672,10 +2731,14 @@ async function ladeRueckblick(lat, lon) {
                                               v1: [], v3: [], r1: 0 });
       return proTag.get(tag);
     };
+    /* Steht das Thermometer nicht am Ort (Tübingen: Hechingen, 178 m höher),
+       wird die Messung auf die Höhe hier umgerechnet — sonst sähe die
+       Vorhersage Tag für Tag „zu hoch" aus, nur weil es oben kälter ist. */
+    const tq = tempQuelle(ms, vh.elevation);
     for (const w of ms.weather) {
       if (w.temperature == null) continue;
       const e = holen(w.timestamp.slice(0, 10));
-      e.temps.push(w.temperature);
+      e.temps.push(w.temperature + tq.zuschlag);
       e.regen += w.precipitation || 0;
       e.stunden++;
     }
@@ -2703,7 +2766,7 @@ async function ladeRueckblick(lat, lon) {
       .sort((a, b) => (a.tag < b.tag ? 1 : -1));
 
     if (!tage.length) { karte.hidden = true; return; }
-    renderRueckblick(tage, ms.sources?.[0]);
+    renderRueckblick(tage, ms.sources?.[0], tq);
     bewerteModelle(tage, mvh, LERN_MODELLE);
     karte.hidden = false;
   } catch (e) {
@@ -2773,7 +2836,7 @@ function bewerteModelle(tage, mvh, modelle) {
 /** Ab wann ist eine Abweichung schlimm? Ein Grad merkt niemand, drei schon. */
 const rueckTon = (d) => (d <= 1 ? 'gut' : d <= 2.5 ? 'ok' : 'schlecht');
 
-function renderRueckblick(tage, quelle) {
+function renderRueckblick(tage, quelle, tq = null) {
   const abw1 = tage.map(t => Math.abs(t.istMax - t.sollMax1));
   const mittel1 = abw1.reduce((a, b) => a + b, 0) / abw1.length;
   const mitDrei = tage.filter(t => t.sollMax3 != null);
@@ -2851,9 +2914,17 @@ function renderRueckblick(tage, quelle) {
     </div>`;
   }).join('');
 
+  /* Die Temperatur kommt nicht immer von der genannten Station — dann sagen,
+     von welcher, und dass sie auf die Höhe hier umgerechnet ist. */
+  const andere = tq?.station && tq.station !== quelle?.station_name;
+  const tempSatz = !tq?.station || (!andere && !tq.fern) ? ''
+    : ` Die Temperatur stammt von der Station ${esc(tq.station)}, ${Math.round(tq.km)} km entfernt${
+        tq.fern && tq.hoeher != null && Math.abs(tq.hoeher) > VERSATZ_MAX_HOEHE
+          ? ` und ${Math.round(Math.abs(tq.hoeher))} m ${tq.hoeher > 0 ? 'höher' : 'tiefer'} `
+            + `— sie ist auf die Höhe hier umgerechnet` : ''}.`;
   $('#rueckQuelle').innerHTML = quelle
     ? `Gemessen an der DWD-Station ${esc(quelle.station_name)}, ${
-        Math.round(quelle.distance / 1000)} km entfernt. Verglichen wird die Vorhersage, `
+        Math.round(quelle.distance / 1000)} km entfernt.${tempSatz} Verglichen wird die Vorhersage, `
       + `die einen Tag vorher galt — nicht die spätere Nachrechnung.`
     : '';
 }
@@ -4169,17 +4240,17 @@ const EXPLAIN = {
     text: 'Das Rechenmodell arbeitet mit einem Gitter über Deutschland. Die Masche, in der '
         + 'dein Ort liegt, hat eine andere Höhe und Umgebung als der Ort selbst — deshalb '
         + 'liegt die Vorhersage hier meist in dieselbe Richtung daneben.\n\n'
-        + 'Die App misst diesen Versatz aus den letzten 25 Tagen: Was war jeweils für den '
-        + 'Folgetag angesagt, was hat die nächste DWD-Station wirklich gemessen? Der '
-        + 'Unterschied wird nach Tageszeit getrennt berechnet — morgens rechnet das Modell '
-        + 'oft richtig, während es abends deutlich zu warm liegt. Ein einziger Wert für den '
-        + 'ganzen Tag würde die Morgenstunden verschlechtern.\n\n'
-        + 'Nachgeprüft mit mitlaufender Auswertung ergibt das rund 20 Prozent weniger Fehler; '
-        + 'abends über ein Drittel. Der Deutsche Wetterdienst korrigiert seine eigenen '
+        + 'Die App misst diesen Versatz aus den letzten 40 Tagen: Was war jeweils für den '
+        + 'Folgetag angesagt, was hat die DWD-Station am Ort wirklich gemessen? Der '
+        + 'Unterschied wird nach Tageszeit getrennt berechnet, weil das Modell morgens oft '
+        + 'anders danebenliegt als abends. Der Deutsche Wetterdienst korrigiert seine eigenen '
         + 'Vorhersagen nach demselben Prinzip.\n\n'
+        + 'Korrigiert wird nur, wenn ein Thermometer des Wetterdienstes wirklich am Ort '
+        + 'steht: höchstens 8 km entfernt und höchstens 60 m höher oder tiefer. Sonst würde '
+        + 'die App nur den Höhenunterschied zur Station lernen — nachgemessen macht das die '
+        + 'Vorhersage schlechter. Dann gilt der reine Mittelweg der sechs Modelle.\n\n'
         + 'Die Korrektur gilt nur für die Temperatur. Regen, Wind und Bewölkung bleiben, '
-        + 'wie das Modell sie rechnet. Außerhalb Deutschlands oder ohne Station in der Nähe '
-        + 'wird nicht korrigiert.' },
+        + 'wie das Modell sie rechnet. Außerhalb Deutschlands wird nicht korrigiert.' },
   messung: { titel: 'Gerechnet oder gemessen?',
     text: 'Die große Zahl oben ist ein Modellwert: Der Wetterdienst rechnet ein Gitter '
         + 'über Deutschland — beim Modell ICON-D2 mit 2 km Maschenweite — und liest den Wert '

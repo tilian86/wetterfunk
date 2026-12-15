@@ -15,7 +15,18 @@
 
    Gemessen wird gegen das, was wirklich passiert ist:
    · Temperatur und Regen  → Messung der nächsten DWD-Station
-   · Bewölkung             → Reanalyse (keine Station hier misst Wolken)  */
+   · Bewölkung             → Reanalyse (keine Station hier misst Wolken)
+
+   15.12.2026 — die Temperatur-Wahrheit steht nicht immer am Ort. Für Tübingen
+   kommt sie aus Hechingen (17 km, 178 m höher), am Vortag zeitweise aus
+   Metzingen. Bis dahin wurde die Tübinger Vorhersage gegen die Hechinger
+   Höhe geprüft — die Ortskorrektur sah dadurch gut aus, weil sie genau diesen
+   Höhenunterschied abzog. Seitdem: Steht das Thermometer nicht am Ort (über
+   8 km oder über 60 m Höhenunterschied), wird jede Messung auf die Höhe des
+   Orts umgerechnet (0,65 K je 100 m), und die App korrigiert dort nicht mehr
+   — `temp.app` ist dann der reine Mittelweg. Nachmessung dazu:
+   werkzeug/messung/ortskorrektur_hoehe.py. Tage vor dem 15.12. sind noch nach
+   dem alten Maß abgelegt. */
 
 const TAG = 86400000;
 const HALTBAR = 90 * 86400;          // Sekunden: drei Monate Verlauf genügen
@@ -47,6 +58,8 @@ async function messung(lat, lon, tag) {
   if (alle.filter(x => x.timestamp.startsWith(tag)).length < 12) return null;
   const karte = new Map();
   for (const x of alle) karte.set(x.timestamp.slice(0, 13), x);
+  // Die Stationen dazu — gebraucht, um zu sehen, woher die Temperatur wirklich kommt
+  karte.quellen = new Map((d?.sources || []).map(q => [q.id, q]));
   return karte;
 }
 
@@ -60,6 +73,23 @@ const median = (a) => {
 
 const MODELLE = ['icon_d2', 'icon_eu', 'ecmwf_ifs025', 'gfs_seamless',
                  'ukmo_seamless', 'meteofrance_seamless'];
+
+/* Dieselben Grenzen wie in der App (js/app.js, VERSATZ_MAX_…). */
+const ORT_MAX_KM = 8, ORT_MAX_HOEHE = 60, HOEHEN_GRADIENT = 0.0065;
+
+/** Wie die Temperatur einer Messung zu lesen ist: von welcher Station sie
+    stammt, ob die am Ort steht — und was sie auf der Höhe des Orts hieße. */
+export function temperaturLeser(quellen, ortHoehe) {
+  const quelleVon = (x) => quellen?.get(x.fallback_source_ids?.temperature ?? x.source_id) || null;
+  const fern = (q) => !q || ortHoehe == null || q.distance == null || q.height == null
+    || q.distance > ORT_MAX_KM * 1000 || Math.abs(q.height - ortHoehe) > ORT_MAX_HOEHE;
+  const wahr = (x) => {
+    const q = quelleVon(x);
+    return q && ortHoehe != null && q.height != null && fern(q)
+      ? x.temperature + HOEHEN_GRADIENT * (q.height - ortHoehe) : x.temperature;
+  };
+  return { quelleVon, fern, wahr };
+}
 
 /** Ein Ort, ein Tag: Was war angesagt, was kam wirklich? */
 export async function pruefeOrt(lat, lon, tag) {
@@ -98,13 +128,15 @@ export async function pruefeOrt(lat, lon, tag) {
      der 25 Tage VOR dem Prüftag — die Korrektur kennt nur Vergangenheit,
      sonst prüfte sie sich selbst. Für beide Grundlagen getrennt gelernt. */
   const block = (h) => Math.floor(h / 4);
+  const leser = temperaturLeser(mess?.quellen, vh.elevation ?? null);
   /* Median statt Mittelwert und 40 statt 25 Tage — genau wie in der App.
      Nachgerechnet über 1513 Stunden je Ort: 1,271 → 1,228 K in Hirschau,
      1,285 → 1,240 K in Tübingen, z = −5,50 bzw. −5,95. Eine Handvoll
      Inversionsnächte zieht den Mittelwert weg, den Median nicht. */
   const LERN_TAGE = 40;
   const lernVon = iso(Date.parse(tag) - LERN_TAGE * TAG);
-  const lerne = (wertBei) => {
+  const lernQuellen = new Map();                        // Station → Stunden im Lernfenster
+  const lerne = (wertBei, zaehlen = false) => {
     const e = Array.from({ length: 6 }, () => []);
     for (let i = 0; i < H.time.length; i++) {
       const t = H.time[i];
@@ -113,16 +145,24 @@ export async function pruefeOrt(lat, lon, tag) {
       const m = mess?.get(t.slice(0, 13));
       const v = wertBei(i);
       if (!m || v == null) continue;
-      e[block(+t.slice(11, 13))].push(v - m.temperature);
+      e[block(+t.slice(11, 13))].push(v - leser.wahr(m));
+      if (zaehlen) {
+        const q = leser.quelleVon(m);
+        if (q) lernQuellen.set(q, (lernQuellen.get(q) || 0) + 1);
+      }
     }
     if (e.reduce((a, x) => a + x.length, 0) < 60) return null;
     return e.map(a => (a.length >= 8 ? median(a) : 0));
   };
   const offsIcon = lerne((i) => feld('temperature_2m', 'icon_d2')[i]);
-  const offsMittel = lerne(tempMittelBei);
+  const offsMittel = lerne(tempMittelBei, true);
+  /* Korrigiert die App an diesem Ort überhaupt? Nur wenn die Station, aus
+     der sie lernt, am Ort steht — sonst zeigt sie den reinen Mittelweg. */
+  const lernStation = [...lernQuellen].sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+  const appKorrigiert = !!offsMittel && !leser.fern(lernStation);
 
   const tempFehler = [], tempFehlerMittel = [];
-  const tempFehlerKorr = [], tempFehlerMittelKorr = [];
+  const tempFehlerKorr = [], tempFehlerMittelKorr = [], tempFehlerApp = [];
   let regenRichtig = 0, regenGesamt = 0, regenVerpasst = 0, regenFehlalarm = 0;
   const himmelEinzel = [], himmelMittel = [];
   const symbolTreffer = [];
@@ -149,13 +189,16 @@ export async function pruefeOrt(lat, lon, tag) {
       const einzel = feld('temperature_2m', 'icon_d2')[i];
       const mittel = tempMittelBei(i);
       const b = block(+t.slice(11, 13));
+      const wahr = leser.wahr(m);                       // auf der Höhe des Orts
       if (einzel != null) {
-        tempFehler.push(Math.abs(einzel - m.temperature));
-        if (offsIcon) tempFehlerKorr.push(Math.abs(einzel - offsIcon[b] - m.temperature));
+        tempFehler.push(Math.abs(einzel - wahr));
+        if (offsIcon) tempFehlerKorr.push(Math.abs(einzel - offsIcon[b] - wahr));
       }
       if (mittel != null) {
-        tempFehlerMittel.push(Math.abs(mittel - m.temperature));
-        if (offsMittel) tempFehlerMittelKorr.push(Math.abs(mittel - offsMittel[b] - m.temperature));
+        tempFehlerMittel.push(Math.abs(mittel - wahr));
+        if (offsMittel) tempFehlerMittelKorr.push(Math.abs(mittel - offsMittel[b] - wahr));
+        // Was die App wirklich zeigt: korrigiert nur mit Station am Ort
+        tempFehlerApp.push(Math.abs(mittel - (appKorrigiert ? offsMittel[b] : 0) - wahr));
       }
 
       const vorhergesagt = feld('precipitation', 'icon_d2')[i];
@@ -217,13 +260,27 @@ export async function pruefeOrt(lat, lon, tag) {
   if (!tempFehler.length && !himmelEinzel.length) return null;
 
   const r2 = (v) => (v == null ? null : Math.round(v * 100) / 100);
+  // Woran wurde die Temperatur am Prüftag gemessen? Steht mit im Eintrag.
+  const tagQuellen = new Map();
+  for (const [k, x] of mess || []) {
+    const q = k.startsWith(tag) ? leser.quelleVon(x) : null;
+    if (q) tagQuellen.set(q, (tagQuellen.get(q) || 0) + 1);
+  }
+  const tagStation = [...tagQuellen].sort((a, b) => b[1] - a[1])[0]?.[0] || null;
   return {
     tag, lat, lon,
     station: mess ? mess.size : 0,
     temp:   { einzel: r2(mittelwert(tempFehler)), mittelweg: r2(mittelwert(tempFehlerMittel)),
               einzelKorr: r2(mittelwert(tempFehlerKorr)),
               mittelwegKorr: r2(mittelwert(tempFehlerMittelKorr)),
+              app: r2(mittelwert(tempFehlerApp)), appKorrigiert,
               stunden: tempFehler.length },
+    wahrheit: tagStation ? {
+      station: tagStation.station_name, km: Math.round(tagStation.distance / 100) / 10,
+      hoeher: vh.elevation != null && tagStation.height != null
+        ? Math.round(tagStation.height - vh.elevation) : null,
+      umgerechnet: leser.fern(tagStation)
+    } : null,
     regen:  regenGesamt ? { quote: r2(regenRichtig / regenGesamt), stunden: regenGesamt,
                             verpasst: regenVerpasst, fehlalarm: regenFehlalarm } : null,
     himmel: himmelEinzel.length ? { einzel: r2(mittelwert(himmelEinzel)),
@@ -457,7 +514,8 @@ export async function pruefVerlauf(env, tage = 30) {
       tempEinzel:     schnitt(mit(o => o.temp?.einzel)),
       tempMittelweg:  schnitt(mit(o => o.temp?.mittelweg)),
       tempEinzelKorr: schnitt(mit(o => o.temp?.einzelKorr)),
-      tempAppVerfahren: schnitt(mit(o => o.temp?.mittelwegKorr)),
+      // Einträge vor dem 15.12.2026 kennen `app` noch nicht — dort galt die Korrektur
+      tempAppVerfahren: schnitt(mit(o => o.temp?.app ?? o.temp?.mittelwegKorr)),
       regenQuote:     schnitt(mit(o => o.regen?.quote)),
       regenVerpasst:  mit(o => o.regen?.verpasst).reduce((a, b) => a + b, 0),
       regenFehlalarm: mit(o => o.regen?.fehlalarm).reduce((a, b) => a + b, 0),

@@ -36,7 +36,14 @@ python3 symbol_messung.py --stuttgart   # Gegenprobe am Ort der Sonnen-Station
 python3 sonne_eichung.py --stuttgart    # Fehler der Sonnenstunden, roh und geeicht
 python3 trocken_klassen.py              # trockene Tage je Sonnenanteil
 python3 regen_phasen.py                 # Regen-Rat und Regenphasen gegen den Regenmesser
+python3 ortskorrektur_hoehe.py          # Ortskorrektur aus fremder Station: hilft sie? (--paare: jedes Paar)
 ```
+
+`ortskorrektur_hoehe.py` (15.12.2026) nimmt jede Temperatur-Station im Umkreis
+einmal als „Ort" und lernt die Korrektur aus einer anderen. Ergebnis: Eine
+fremde Station macht die Temperatur schlechter als gar keine Korrektur — daher
+die Grenzen `VERSATZ_MAX_KM` und `VERSATZ_MAX_HOEHE` in der App und `ORT_MAX_…`
+in `worker/pruefung.js`.
 
 `regen_phasen.py` (17.11.2026) vergleicht die Viertelstundenwerte des
 Modells mit den Zehn-Minuten-Werten des Regenmessers Rottenburg-Kiebingen.
