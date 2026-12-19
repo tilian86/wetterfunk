@@ -15,6 +15,12 @@
    Ist der Mac aus, meldet /ai das ehrlich zurück; es gibt bewusst keinen
    kostenpflichtigen Ausweichweg.
 
+   Aufteilung: Diese Datei ist nur der Verteiler. Die Routen stehen in
+   api-*.js (feeds, tts, radar, warnungen, push, ai), der Zeitplan in
+   regenwache.js, radar-bild.js und pruefung.js; gemeinsame Hilfen in
+   grundlagen.js, abos.js, meldungen.js, regenlage.js, radar-punkt.js.
+   Tests: node --test tests/*.test.mjs
+
    Einrichten:
      wrangler deploy
      wrangler secret put BRIDGE_URL      # https://…ts.net
