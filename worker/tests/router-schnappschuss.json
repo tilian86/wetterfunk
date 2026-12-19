@@ -1,0 +1,1317 @@
+{
+ "OPTIONS": {
+  "status": 204,
+  "kopf": {
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "bytes:0",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "OPTIONS fremd": {
+  "status": 204,
+  "kopf": {
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "bytes:0",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "ohne Absender": {
+  "status": 403,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Nicht erlaubt\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "fremder Absender": {
+  "status": 403,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Nicht erlaubt\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "localhost": {
+  "status": 200,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "http://localhost:8099",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"key\":\"TEST-VAPID-PUBLIC\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "unbekannt": {
+  "status": 404,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Unbekannter Pfad\",\"paths\":[\"/rss?url=…\",\"/ai\",\"/dwdtext?region=…\",\"/push/an\",\"/push/aus\",\"/push/test\"]}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "GET auf POST-Route": {
+  "status": 404,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Unbekannter Pfad\",\"paths\":[\"/rss?url=…\",\"/ai\",\"/dwdtext?region=…\",\"/push/an\",\"/push/aus\",\"/push/test\"]}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "rss ohne url": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Parameter url fehlt\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "rss kaputt": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Ungültige Adresse\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "rss http": {
+  "status": 403,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Feed-Host nicht erlaubt: www.tagesschau.de\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "rss fremder Host": {
+  "status": 403,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Feed-Host nicht erlaubt: boese.test\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "rss ok": {
+  "status": 200,
+  "kopf": {
+   "content-type": "text/xml; charset=utf-8",
+   "cache-control": "public, max-age=300",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "<rss>tagesschau</rss>",
+  "netz": [
+   "GET https://www.tagesschau.de/xml/rss2"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "rss Fehler": {
+  "status": 502,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Feed antwortet 503\"}",
+  "netz": [
+   "GET https://www.tagesschau.de/xml/rss2"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "tts nicht eingerichtet": {
+  "status": 503,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Sprachausgabe ist nicht eingerichtet\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "tts kaputt": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Ungültige Anfrage\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "tts falsches Kennwort": {
+  "status": 401,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Falsches Kennwort\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "tts ohne Text": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Kein Text übergeben\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "tts zu lang": {
+  "status": 413,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Text zu lang (höchstens 6000 Zeichen)\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "tts ok": {
+  "status": 200,
+  "kopf": {
+   "content-type": "audio/mpeg",
+   "cache-control": "public, max-age=86400",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "bytes:5",
+  "netz": [
+   "POST https://api.x.ai/v1/tts {\"text\":\"Hallo Welt\",\"voice_id\":\"leo\",\"language\":\"de\",\"speed\":1.5,\"output_format\":{\"codec\":\"mp3\",\"sample_rate\":24000,\"bit_rate\":128000}}"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "tts aus Zwischenspeicher": {
+  "status": 200,
+  "kopf": {
+   "content-type": "audio/mpeg",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin",
+   "x-wf-cache": "treffer"
+  },
+  "antwort": "bytes:5",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "tts json-Audio": {
+  "status": 200,
+  "kopf": {
+   "content-type": "audio/mpeg",
+   "cache-control": "public, max-age=86400",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "bytes:6",
+  "netz": [
+   "POST https://api.x.ai/v1/tts {\"text\":\"Base64\",\"voice_id\":\"eve\",\"language\":\"de\",\"speed\":1,\"output_format\":{\"codec\":\"mp3\",\"sample_rate\":24000,\"bit_rate\":128000}}"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "tts Dienstfehler": {
+  "status": 502,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Sprachdienst antwortet 401\",\"detail\":\"nein\"}",
+  "netz": [
+   "POST https://api.x.ai/v1/tts {\"text\":\"Fehler\",\"voice_id\":\"eve\",\"language\":\"de\",\"speed\":1,\"output_format\":{\"codec\":\"mp3\",\"sample_rate\":24000,\"bit_rate\":128000}}"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "tts Netzfehler": {
+  "status": 504,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Sprachdienst nicht erreichbar: weg\"}",
+  "netz": [
+   "POST https://api.x.ai/v1/tts {\"text\":\"Netz\",\"voice_id\":\"eve\",\"language\":\"de\",\"speed\":1,\"output_format\":{\"codec\":\"mp3\",\"sample_rate\":24000,\"bit_rate\":128000}}"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "tts Ratenbremse": {
+  "status": 429,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Zu viele Anfragen — später nochmal\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {},
+  "zaehler": [
+   "https://zaehler.wetterfunk/tts/495588/203.0.113.9"
+  ]
+ },
+ "dwdbild ohne time": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"time fehlt oder ist ungültig\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "dwdbild zu weit voraus": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Zeitpunkt außerhalb des Fensters\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "dwdbild vergangen aus R2": {
+  "status": 200,
+  "kopf": {
+   "content-type": "image/png",
+   "cache-control": "public, max-age=86400, immutable",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "bytes:4",
+  "netz": [],
+  "kv": {
+   "radar:aktiv": "1784116350000",
+   "radar:warm": "1784116890000"
+  },
+  "r2": {
+   "bild/2026-07-15T11:00:00.000Z": "BILD"
+  }
+ },
+ "dwdbild vergangen neu": {
+  "status": 200,
+  "kopf": {
+   "content-type": "image/png",
+   "cache-control": "public, max-age=86400, immutable",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "bytes:12",
+  "netz": [
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T11%3A00%3A00.000Z"
+  ],
+  "kv": {
+   "radar:aktiv": "1784116950000"
+  },
+  "r2": {
+   "bild/2026-07-15T11:00:00.000Z": "bytes:12"
+  }
+ },
+ "dwdbild Vorhersage frisch": {
+  "status": 200,
+  "kopf": {
+   "content-type": "image/png",
+   "cache-control": "public, max-age=120",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "bytes:2",
+  "netz": [],
+  "kv": {
+   "radar:aktiv": "1784116950000"
+  },
+  "r2": {
+   "fc/2026-07-15T12:30:00.000Z": "FC"
+  }
+ },
+ "dwdbild Vorhersage etwas alt": {
+  "status": 200,
+  "kopf": {
+   "content-type": "image/png",
+   "cache-control": "public, max-age=120",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "bytes:2",
+  "netz": [
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T12%3A30%3A00.000Z"
+  ],
+  "kv": {
+   "radar:aktiv": "1784116950000"
+  },
+  "r2": {
+   "fc/2026-07-15T12:30:00.000Z": "bytes:12"
+  }
+ },
+ "dwdbild Vorhersage zu alt": {
+  "status": 200,
+  "kopf": {
+   "content-type": "image/png",
+   "cache-control": "public, max-age=120",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "bytes:12",
+  "netz": [
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T12%3A30%3A00.000Z"
+  ],
+  "kv": {
+   "radar:aktiv": "1784116950000"
+  },
+  "r2": {
+   "fc/2026-07-15T12:30:00.000Z": "bytes:12"
+  }
+ },
+ "dwdbild DWD liefert nicht": {
+  "status": 502,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"DWD liefert dieses Bild nicht\"}",
+  "netz": [
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T10%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T10%3A00%3A00.000Z"
+  ],
+  "kv": {
+   "radar:aktiv": "1784116950000"
+  },
+  "r2": {}
+ },
+ "dwdradar ohne bbox": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"bbox fehlt oder ist ungültig\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "dwdradar jetzt": {
+  "status": 200,
+  "kopf": {
+   "content-type": "image/png",
+   "cache-control": "public, max-age=300",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "bytes:12",
+  "netz": [
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ANiederschlagsradar&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=1000000,6000000,1100000,6100000&width=64&height=64"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "dwdradar mit Zeit": {
+  "status": 200,
+  "kopf": {
+   "content-type": "image/png",
+   "cache-control": "public, max-age=86400, immutable",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "bytes:12",
+  "netz": [
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=1000000,6000000,1100000,6100000&width=1024&height=1024&time=2026-07-15T11%3A00%3A00.000Z"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "dwdradar Zeit kaputt": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"time ungültig\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "dwdradar Messbild fällt aus": {
+  "status": 200,
+  "kopf": {
+   "content-type": "image/png",
+   "cache-control": "public, max-age=300",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "bytes:12",
+  "netz": [
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ANiederschlagsradar&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=1000000,6000000,1100000,6100000&width=512&height=512",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=1000000,6000000,1100000,6100000&width=512&height=512&time=2026-07-15T12%3A00%3A00.000Z"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "dwdradar alles fällt aus": {
+  "status": 502,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"DWD liefert derzeit kein Radarbild\"}",
+  "netz": [
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ANiederschlagsradar&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=1000000,6000000,1100000,6100000&width=512&height=512",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=1000000,6000000,1100000,6100000&width=512&height=512&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=1000000,6000000,1100000,6100000&width=512&height=512&time=2026-07-15T11%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=1000000,6000000,1100000,6100000&width=512&height=512&time=2026-07-15T11%3A50%3A00.000Z"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "dwdverlauf ohne Ort": {
+  "status": 404,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"außerhalb der Radarabdeckung\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "dwdverlauf außerhalb": {
+  "status": 404,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"außerhalb der Radarabdeckung\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "dwdverlauf aus R2": {
+  "status": 200,
+  "kopf": {
+   "content-type": "application/json",
+   "cache-control": "public, max-age=120",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"punkte\":[]}",
+  "netz": [],
+  "kv": {},
+  "r2": {
+   "verlauf/52.520,13.405": "{\"punkte\":[]}"
+  }
+ },
+ "dwdverlauf neu": {
+  "status": 200,
+  "kopf": {
+   "content-type": "application/json",
+   "cache-control": "public, max-age=120",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"punkte\":[{\"t\":1784116200000,\"mm\":0,\"umfeld\":1.2},{\"t\":1784116500000,\"mm\":0,\"umfeld\":1.2},{\"t\":1784116800000,\"mm\":0,\"umfeld\":1.2},{\"t\":1784117100000,\"mm\":0,\"umfeld\":1.2},{\"t\":1784117400000,\"mm\":0,\"umfeld\":1.2},{\"t\":1784117700000,\"mm\":0.72,\"umfeld\":1.2},{\"t\":1784118000000,\"mm\":0.72},{\"t\":1784118300000,\"mm\":0.72},{\"t\":1784118600000,\"mm\":0.72},{\"t\":1784119200000,\"mm\":0.72},{\"t\":1784119800000,\"mm\":0},{\"t\":1784120400000,\"mm\":0},{\"t\":1784121000000,\"mm\":0},{\"t\":1784121600000,\"mm\":0},{\"t\":1784122200000,\"mm\":0}],\"einheit\":\"mm/h\",\"umkreisKm\":2.5,\"quelle\":\"DWD RV 1 km\"}",
+  "netz": [
+   "GET https://api.brightsky.dev/radar?lat=52.52&lon=13.405&distance=4000&format=plain&date=2026-07-15T11%3A50%3A00Z&last_date=2026-07-15T13%3A30%3A00Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4700,13.4550,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4700,13.4550,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4700,13.4550,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4700,13.4550,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A05%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4700,13.4550,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4700,13.4550,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A15%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4700,13.4550,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A20%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4700,13.4550,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A25%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4700,13.4550,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4700,13.4550,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A40%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4700,13.4550,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4700,13.4550,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T13%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4700,13.4550,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T13%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4700,13.4550,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T13%3A20%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4700,13.4550,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T13%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4925,13.4550,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4475,13.4550,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3920,52.4700,13.4920,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3180,52.4700,13.4180,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4925,13.4550,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4475,13.4550,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3920,52.4700,13.4920,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3180,52.4700,13.4180,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4925,13.4550,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4475,13.4550,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3920,52.4700,13.4920,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3180,52.4700,13.4180,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4925,13.4550,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A05%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4475,13.4550,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A05%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3920,52.4700,13.4920,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A05%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3180,52.4700,13.4180,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A05%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4925,13.4550,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4475,13.4550,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3920,52.4700,13.4920,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3180,52.4700,13.4180,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4925,13.4550,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A15%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3550,52.4475,13.4550,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A15%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3920,52.4700,13.4920,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A15%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3180,52.4700,13.4180,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A15%3A00.000Z"
+  ],
+  "kv": {},
+  "r2": {
+   "verlauf/52.520,13.405": "{\"punkte\":[{\"t\":1784116200000,\"mm\":0,\"umfeld\":1.2},{\"t\":1784116500000,\"mm\":0,\"umfeld\":1.2},{\"t\":1784116800000,\"mm\":0,\"umfeld\":1.2},{\"t\":1784117100000,\"mm\":0,\"umfeld\":1.2},{\"t\":1784117400000,\"mm\":0,\"umfeld\":1.2},{\"t\":1784117700000,\"mm\":0.72,\"umfeld\":1.2},{\"t\":1784118000000,\"mm\":0.72},{\"t\":1784118300000,\"mm\":0.72},{\"t\":1784118600000,\"mm\":0.72},{\"t\":1784119200000,\"mm\":0.72},{\"t\":1784119800000,\"mm\":0},{\"t\":1784120400000,\"mm\":0},{\"t\":1784121000000,\"mm\":0},{\"t\":1784121600000,\"mm\":0},{\"t\":1784122200000,\"mm\":0}],\"einheit\":\"mm/h\",\"umkreisKm\":2.5,\"quelle\":\"DWD RV 1 km\"}"
+  }
+ },
+ "dwdverlauf nur Ersatz": {
+  "status": 502,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"DWD antwortet nicht vollständig\"}",
+  "netz": [
+   "GET https://api.brightsky.dev/radar?lat=52.52&lon=13.405&distance=4000&format=plain&date=2026-07-15T11%3A50%3A00Z&last_date=2026-07-15T13%3A30%3A00Z"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "dwdverlauf Ersatz springt ein": {
+  "status": 200,
+  "kopf": {
+   "content-type": "application/json",
+   "cache-control": "public, max-age=120",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"punkte\":[{\"t\":1784116200000,\"mm\":0,\"umfeld\":0},{\"t\":1784116500000,\"mm\":0,\"umfeld\":0},{\"t\":1784116800000,\"mm\":0,\"umfeld\":0},{\"t\":1784117100000,\"mm\":0,\"umfeld\":0},{\"t\":1784117400000,\"mm\":0,\"umfeld\":0},{\"t\":1784117700000,\"mm\":0,\"umfeld\":0},{\"t\":1784118000000,\"mm\":0},{\"t\":1784118300000,\"mm\":0},{\"t\":1784118600000,\"mm\":0},{\"t\":1784119200000,\"mm\":4.8},{\"t\":1784119800000,\"mm\":4.8},{\"t\":1784120400000,\"mm\":4.8},{\"t\":1784121000000,\"mm\":4.8},{\"t\":1784121600000,\"mm\":4.8},{\"t\":1784122200000,\"mm\":4.8}],\"einheit\":\"mm/h\",\"umkreisKm\":2.5,\"quelle\":\"DWD RV 1 km (Lücken über Bright Sky)\"}",
+  "netz": [
+   "GET https://api.brightsky.dev/radar?lat=53.55&lon=10&distance=4000&format=plain&date=2026-07-15T11%3A50%3A00Z&last_date=2026-07-15T13%3A30%3A00Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A05%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A15%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A20%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A25%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A40%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T13%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T13%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T13%3A20%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T13%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5225,10.0500,53.6225&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.4775,10.0500,53.5775&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9879,53.5000,10.0879,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9121,53.5000,10.0121,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5225,10.0500,53.6225&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.4775,10.0500,53.5775&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9879,53.5000,10.0879,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9121,53.5000,10.0121,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T11%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5225,10.0500,53.6225&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.4775,10.0500,53.5775&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9879,53.5000,10.0879,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9121,53.5000,10.0121,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5225,10.0500,53.6225&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A05%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.4775,10.0500,53.5775&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A05%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9879,53.5000,10.0879,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A05%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9121,53.5000,10.0121,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A05%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5225,10.0500,53.6225&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.4775,10.0500,53.5775&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9879,53.5000,10.0879,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9121,53.5000,10.0121,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5225,10.0500,53.6225&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A15%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.4775,10.0500,53.5775&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A15%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9879,53.5000,10.0879,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A15%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9121,53.5000,10.0121,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A15%3A00.000Z"
+  ],
+  "kv": {},
+  "r2": {
+   "verlauf/53.550,10.000": "{\"punkte\":[{\"t\":1784116200000,\"mm\":0,\"umfeld\":0},{\"t\":1784116500000,\"mm\":0,\"umfeld\":0},{\"t\":1784116800000,\"mm\":0,\"umfeld\":0},{\"t\":1784117100000,\"mm\":0,\"umfeld\":0},{\"t\":1784117400000,\"mm\":0,\"umfeld\":0},{\"t\":1784117700000,\"mm\":0,\"umfeld\":0},{\"t\":1784118000000,\"mm\":0},{\"t\":1784118300000,\"mm\":0},{\"t\":1784118600000,\"mm\":0},{\"t\":1784119200000,\"mm\":4.8},{\"t\":1784119800000,\"mm\":4.8},{\"t\":1784120400000,\"mm\":4.8},{\"t\":1784121000000,\"mm\":4.8},{\"t\":1784121600000,\"mm\":4.8},{\"t\":1784122200000,\"mm\":4.8}],\"einheit\":\"mm/h\",\"umkreisKm\":2.5,\"quelle\":\"DWD RV 1 km (Lücken über Bright Sky)\"}"
+  }
+ },
+ "dwdtext Standard": {
+  "status": 200,
+  "kopf": {
+   "content-type": "application/json",
+   "cache-control": "public, max-age=900",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"text\":\"Grüße aus Süd\",\"datei\":\"VHDL13_DWSG_151200_ia5\"}",
+  "netz": [
+   "GET https://opendata.dwd.de/weather/text_forecasts/txt/",
+   "GET https://opendata.dwd.de/weather/text_forecasts/txt/VHDL13_DWSG_151200_ia5"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "dwdtext Region fehlt": {
+  "status": 404,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Kein Bericht für diese Region\"}",
+  "netz": [
+   "GET https://opendata.dwd.de/weather/text_forecasts/txt/"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "dwdtext kaputt": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Ungültige Region\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "dwdtext Netzfehler": {
+  "status": 502,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"DWD nicht erreichbar: weg\"}",
+  "netz": [
+   "GET https://opendata.dwd.de/weather/text_forecasts/txt/"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "ausland ohne Land": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Für dieses Land gibt es keinen Feed\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "ausland Deutschland": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Für dieses Land gibt es keinen Feed\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "ausland AT Wien": {
+  "status": 200,
+  "kopf": {
+   "content-type": "application/json",
+   "cache-control": "public, max-age=600",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"land\":\"AT\",\"stand\":1784116950000,\"warnungen\":[{\"art\":3,\"artName\":\"Gewitter\",\"stufe\":3,\"event\":\"Gewitter\",\"headline\":\"Gewitterwarnung\",\"description\":\"Gewitter mit Hagel\",\"instruction\":\"\",\"start\":1784109600000,\"end\":1784145600000,\"sprache\":\"de\",\"sender\":\"GeoSphere Austria\",\"gebiete\":[\"Graz\",\"Wien\"]}]}",
+  "netz": [
+   "GET https://feeds.meteoalarm.org/api/v1/warnings/feeds-austria"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "ausland AT alle": {
+  "status": 200,
+  "kopf": {
+   "content-type": "application/json",
+   "cache-control": "public, max-age=600",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"land\":\"AT\",\"stand\":1784116950000,\"warnungen\":[{\"art\":3,\"artName\":\"Gewitter\",\"stufe\":3,\"event\":\"Gewitter\",\"headline\":\"Gewitterwarnung\",\"description\":\"Gewitter mit Hagel\",\"instruction\":\"\",\"start\":1784109600000,\"end\":1784145600000,\"sprache\":\"de\",\"sender\":\"GeoSphere Austria\",\"gebiete\":[\"Graz\",\"Niederösterreich Süd\",\"Wien\"]}]}",
+  "netz": [
+   "GET https://feeds.meteoalarm.org/api/v1/warnings/feeds-austria"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "ausland Fehler": {
+  "status": 502,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"MeteoAlarm antwortet 500\"}",
+  "netz": [
+   "GET https://feeds.meteoalarm.org/api/v1/warnings/feeds-croatia"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "wetter kaputt": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Ungültige Adresse\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "wetter fremd": {
+  "status": 403,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Nur Open-Meteo erlaubt\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "wetter ok": {
+  "status": 200,
+  "kopf": {
+   "content-type": "application/json",
+   "cache-control": "public, max-age=720",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"stellvertreter\":\"/v1/dwd-icon\"}",
+  "netz": [
+   "GET https://api.open-meteo.com/v1/dwd-icon?latitude=48.5"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "push key": {
+  "status": 200,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"key\":\"TEST-VAPID-PUBLIC\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "push an kaputt": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Ungültige Anfrage\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "push an ohne Abo": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Unvollständiges Abo\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "push an fremder Dienst": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Unbekannter Push-Dienst\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "push an ohne Ort": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Standort fehlt\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "push an apns kaputt": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Unvollständiges Abo\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "push an apns ohne Schlüssel": {
+  "status": 200,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"ok\":true,\"geschrieben\":true,\"apns\":false}",
+  "netz": [],
+  "kv": {
+   "abo:kcqzza:abababababababababababab": "{\"abo\":{\"endpoint\":\"apns:abababababababababababababababababababababababababababababababab\",\"apns\":\"abababababababababababababababababababababababababababababababab\",\"thema\":\"de.florianthiel.wetterfunk\",\"umgebung\":\"production\"},\"lat\":48.5,\"lon\":9.05,\"ort\":\"Wien\",\"kreis\":\"\",\"tz\":\"Europe/Vienna\",\"arten\":{\"regen\":true,\"warnungen\":true,\"aufgang\":false,\"hoechststand\":false,\"untergang\":false,\"mondaufgang\":false},\"nachtruhe\":false,\"geraet\":\"\",\"seit\":1784116950000,\"gesehen\":1784116950000,\"zuletzt\":0,\"gemeldet\":null,\"warnGemeldet\":[],\"himmelGemeldet\":[]}"
+  },
+  "r2": {}
+ },
+ "push an neu": {
+  "status": 200,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"ok\":true,\"geschrieben\":true}",
+  "netz": [],
+  "kv": {
+   "abo:1plg0e3:apiscomfcmsendabc123": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/abc123\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"kreis\":\"Kreis Tübingen\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true,\"warnungen\":false,\"aufgang\":true,\"hoechststand\":false,\"untergang\":false,\"mondaufgang\":false},\"nachtruhe\":true,\"geraet\":\"Florians Telefon\",\"seit\":1784116950000,\"gesehen\":1784116950000,\"zuletzt\":0,\"gemeldet\":null,\"warnGemeldet\":[],\"himmelGemeldet\":[]}"
+  },
+  "r2": {}
+ },
+ "push an unverändert": {
+  "status": 200,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"ok\":true,\"geschrieben\":false}",
+  "netz": [],
+  "kv": {
+   "abo:1plg0e3:apiscomfcmsendabc123": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/abc123\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"kreis\":\"Kreis Tübingen\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true,\"warnungen\":false,\"aufgang\":true,\"hoechststand\":false,\"untergang\":false,\"mondaufgang\":false},\"nachtruhe\":true,\"geraet\":\"Florians Telefon\",\"seit\":1784116950000,\"gesehen\":1784116950000,\"zuletzt\":0,\"gemeldet\":null,\"warnGemeldet\":[],\"himmelGemeldet\":[]}"
+  },
+  "r2": {}
+ },
+ "push an Ortswechsel": {
+  "status": 200,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"ok\":true,\"geschrieben\":true}",
+  "netz": [],
+  "kv": {
+   "abo:1plg0e3:apiscomfcmsendabc123": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/abc123\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":52.52,\"lon\":13.4,\"ort\":\"Berlin\",\"kreis\":\"Kreis Tübingen\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true,\"warnungen\":false,\"aufgang\":true,\"hoechststand\":false,\"untergang\":false,\"mondaufgang\":false},\"nachtruhe\":true,\"geraet\":\"Florians Telefon\",\"seit\":1784116950000,\"gesehen\":1784116950000,\"zuletzt\":0,\"gemeldet\":null,\"warnGemeldet\":[],\"himmelGemeldet\":[]}"
+  },
+  "r2": {}
+ },
+ "push test unbekannt": {
+  "status": 404,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Kein Abo gefunden\"}",
+  "netz": [],
+  "kv": {
+   "abo:1plg0e3:apiscomfcmsendabc123": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/abc123\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":52.52,\"lon\":13.4,\"ort\":\"Berlin\",\"kreis\":\"Kreis Tübingen\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true,\"warnungen\":false,\"aufgang\":true,\"hoechststand\":false,\"untergang\":false,\"mondaufgang\":false},\"nachtruhe\":true,\"geraet\":\"Florians Telefon\",\"seit\":1784116950000,\"gesehen\":1784116950000,\"zuletzt\":0,\"gemeldet\":null,\"warnGemeldet\":[],\"himmelGemeldet\":[]}"
+  },
+  "r2": {}
+ },
+ "push test ok": {
+  "status": 200,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"ok\":true,\"status\":201}",
+  "netz": [
+   "POST https://fcm.googleapis.com/fcm/send/abc123"
+  ],
+  "kv": {
+   "abo:1plg0e3:apiscomfcmsendabc123": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/abc123\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":52.52,\"lon\":13.4,\"ort\":\"Berlin\",\"kreis\":\"Kreis Tübingen\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true,\"warnungen\":false,\"aufgang\":true,\"hoechststand\":false,\"untergang\":false,\"mondaufgang\":false},\"nachtruhe\":true,\"geraet\":\"Florians Telefon\",\"seit\":1784116950000,\"gesehen\":1784116950000,\"zuletzt\":0,\"gemeldet\":null,\"warnGemeldet\":[],\"himmelGemeldet\":[]}"
+  },
+  "r2": {}
+ },
+ "push test kaputt": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Ungültige Anfrage\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "push aus ohne endpoint": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"endpoint fehlt\"}",
+  "netz": [],
+  "kv": {
+   "abo:1plg0e3:apiscomfcmsendabc123": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/abc123\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":52.52,\"lon\":13.4,\"ort\":\"Berlin\",\"kreis\":\"Kreis Tübingen\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true,\"warnungen\":false,\"aufgang\":true,\"hoechststand\":false,\"untergang\":false,\"mondaufgang\":false},\"nachtruhe\":true,\"geraet\":\"Florians Telefon\",\"seit\":1784116950000,\"gesehen\":1784116950000,\"zuletzt\":0,\"gemeldet\":null,\"warnGemeldet\":[],\"himmelGemeldet\":[]}"
+  },
+  "r2": {}
+ },
+ "push aus": {
+  "status": 200,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"ok\":true}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "melden ohne Geheimnis": {
+  "status": 403,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Nicht erlaubt\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "melden ohne eigene": {
+  "status": 409,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Keine eigenen Geräte hinterlegt (dienst:eigene)\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "melden ohne Text": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"text fehlt\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "melden an eigene": {
+  "status": 200,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"ok\":1,\"entfernt\":1,\"uebersprungen\":1}",
+  "netz": [
+   "POST https://fcm.googleapis.com/fcm/send/eigen",
+   "POST https://web.push.apple.com/weg"
+  ],
+  "kv": {
+   "abo:1:eigen": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/eigen\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"geraet\":\"Florians iPhone\"}",
+   "abo:2:fremd": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/fremd\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"geraet\":\"Anna\"}",
+   "dienst:eigene": "[\"Florian\"]"
+  },
+  "r2": {}
+ },
+ "ai ohne Brücke": {
+  "status": 500,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Bridge ist im Worker nicht konfiguriert\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "ai kaputt": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Ungültige Anfrage\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "ai unvollständig": {
+  "status": 400,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"system und user werden gebraucht\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "ai zu lang": {
+  "status": 413,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Anfrage zu lang\"}",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "ai ok": {
+  "status": 200,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"text\":\"Bericht aus der Testbrücke\"}",
+  "netz": [
+   "GET https://bruecke.test/ping",
+   "POST https://bruecke.test/generate {\"model\":\"claude-opus-5-5\",\"system\":\"Sei kurz.\",\"user\":\"Wetter?\",\"effort\":\"medium\"}"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "ai CLI weg": {
+  "status": 503,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Claude-CLI auf dem Mac gerade nicht nutzbar (Login abgelaufen?)\"}",
+  "netz": [
+   "GET https://bruecke.test/ping"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "ai Mac aus": {
+  "status": 503,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"Mac nicht erreichbar — läuft er gerade?\"}",
+  "netz": [
+   "GET https://bruecke.test/ping"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "ai keine Antwort": {
+  "status": 502,
+  "kopf": {
+   "content-type": "application/json",
+   "access-control-allow-origin": "https://tilian86.github.io",
+   "access-control-allow-methods": "GET, POST, OPTIONS",
+   "vary": "Origin"
+  },
+  "antwort": "{\"error\":\"leer\"}",
+  "netz": [
+   "GET https://bruecke.test/ping",
+   "POST https://bruecke.test/generate {\"model\":\"claude-opus-5-5\",\"system\":\"s\",\"user\":\"u\",\"effort\":\"low\"}"
+  ],
+  "kv": {},
+  "r2": {}
+ },
+ "uebersicht ohne Kennwort": {
+  "status": 503,
+  "kopf": {
+   "content-type": "text/plain; charset=utf-8",
+   "cache-control": "no-store, private"
+  },
+  "antwort": "Kennwort ist nicht eingerichtet.\n\nEinmalig setzen mit:  wrangler secret put ADMIN_PASSWORT\n",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ },
+ "uebersicht Anmeldeseite": {
+  "status": 200,
+  "kopf": {
+   "content-type": "text/html; charset=utf-8",
+   "cache-control": "no-store, private"
+  },
+  "antwort": "<!doctype html>\n<html lang=\"de\"><head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1\">\n<meta name=\"robots\" content=\"noindex, nofollow\">\n<title>Wetterfunk — angemeldete Geräte</title>\n<style>\n  :root { color-scheme: dark; }\n  * { box-sizing: border-box; }\n  /* Muss vor die eigenen display-Regeln: Ein .tor { display: grid } gewinnt\n     sonst gegen das hidden-Attribut, und die Kennwortabfrage bleibt nach\n     dem Anmelden stehen. */\n  [hidden] { display: none !important; }\n  body { margin: 0; padding: 22px 16px 60px; background: #0b1220; color: #f7fafd;\n    font: 15px/1.5 -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; }\n  .huelle { max-width: 760px; margin: 0 auto; }\n  h1 { font-size: 20px; margin: 0 0 4px; }\n  .unter { color: #8fa3bb; font-size: 13px; margin: 0 0 22px; }\n  .tor { display: grid; gap: 10px; max-width: 320px; }\n  input, button { font: inherit; }\n  input { padding: 11px 13px; border-radius: 10px; background: rgba(255,255,255,.06);\n    border: 1px solid rgba(255,255,255,.14); color: #f7fafd; width: 100%; }\n  input:focus { outline: none; border-color: #6cc6ff; }\n  button { padding: 11px 18px; border-radius: 10px; border: 0; background: #6cc6ff;\n    color: #04121f; font-weight: 700; cursor: pointer; }\n  button.klein { padding: 7px 12px; font-size: 13px; background: rgba(255,255,255,.1); color: #cfe0f2; }\n  .fehler { color: #ff8f8f; font-size: 13px; min-height: 18px; }\n  .karte { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);\n    border-radius: 14px; padding: 15px 16px; margin-bottom: 12px; }\n  .kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 10px;\n    margin-bottom: 10px; flex-wrap: wrap; }\n  .kopf b { font-size: 16px; }\n  .kopf span { color: #8fa3bb; font-size: 12px; }\n  dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 14px; margin: 0 0 12px; font-size: 13.5px; }\n  dt { color: #8fa3bb; }\n  dd { margin: 0; }\n  dd a { color: #6cc6ff; }\n  .marke { display: inline-block; padding: 1px 7px; border-radius: 20px; font-size: 11px;\n    background: rgba(108,198,255,.18); color: #6cc6ff; margin-left: 6px; }\n  .marke.gps { background: rgba(255,159,106,.18); color: #ff9f6a; }\n  .notiz { display: flex; gap: 8px; align-items: center; }\n  .notiz input { flex: 1; }\n  .senden { margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.1); }\n  .senden .zeile { display: flex; gap: 8px; margin-top: 8px; }\n  .senden .zeile input { flex: 1; }\n  .senden > span { color: #8fa3bb; font-size: 12px; }\n  .senden .fertig { color: #7fdca4; font-size: 12px; margin-top: 6px; min-height: 16px; }\n  .aus { opacity: .55; }\n  .hinweis { color: #8fa3bb; font-size: 12px; line-height: 1.55; margin-top: 24px;\n    border-top: 1px solid rgba(255,255,255,.1); padding-top: 14px; }\n</style>\n</head><body><div class=\"huelle\">\n<h1>Angemeldete Geräte</h1>\n<p class=\"unter\">Wer Meldungen eingeschaltet hat — und wohin sie gehen.</p>\n\n<div id=\"tor\" class=\"tor\">\n  <input type=\"password\" id=\"pw\" placeholder=\"Kennwort\" autocomplete=\"current-password\">\n  <button id=\"rein\">Ansehen</button>\n  <p class=\"fehler\" id=\"fehler\"></p>\n</div>\n\n<div id=\"liste\" hidden></div>\n<p class=\"hinweis\" id=\"fuss\" hidden></p>\n\n<script>\nconst $ = (s) => document.querySelector(s);\nlet pw = '';\n\nconst zeit = (ms) => !ms ? 'nie' : new Date(ms).toLocaleString('de-DE',\n  { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });\n\nconst artenText = (a) => Object.entries(a || {})\n  .filter(([, an]) => an)\n  .map(([n]) => ({ regen: 'Regen', warnungen: 'Warnungen', aufgang: 'Sonnenaufgang',\n    hoechststand: 'Höchststand', untergang: 'Sonnenuntergang', mondaufgang: 'Mondaufgang' }[n] || n))\n  .join(', ') || 'nichts';\n\nasync function ruf(pfad, daten) {\n  const r = await fetch(pfad, { method: 'POST',\n    headers: { 'content-type': 'application/json' },\n    body: JSON.stringify({ pw, ...daten }) });\n  const d = await r.json().catch(() => ({}));\n  if (!r.ok) throw new Error(d.error || ('Server ' + r.status));\n  return d;\n}\n\nfunction zeichne(d) {\n  const box = $('#liste');\n  box.textContent = '';\n  d.geraete.forEach((g, i) => {\n    const k = document.createElement('div');\n    k.className = 'karte';\n\n    const kopf = document.createElement('div');\n    kopf.className = 'kopf';\n    const b = document.createElement('b');\n    b.textContent = g.notiz || ('Gerät ' + (i + 1));\n    const s = document.createElement('span');\n    /* Vorher stand hier „zuletzt gemeldet\" — gemeint war aber die letzte\n       MELDUNG des Workers an das Gerät, nicht der letzte Besuch. Wer die\n       App täglich öffnet und seit Tagen keinen Regen hatte, las daraus,\n       die App habe sich nicht mehr blicken lassen. Jetzt beides getrennt\n       und beim Namen genannt. */\n    s.textContent = g.gesehen\n      ? 'zuletzt da: ' + zeit(g.gesehen)\n      : 'zuletzt da: noch nicht erfasst';\n    kopf.append(b, s);\n\n    const dl = document.createElement('dl');\n    const zeile = (label, wert, knoten) => {\n      const dt = document.createElement('dt'); dt.textContent = label;\n      const dd = document.createElement('dd');\n      if (knoten) dd.append(knoten); else dd.textContent = wert;\n      dl.append(dt, dd);\n    };\n    zeile('Dienst', g.dienst);\n    zeile('Ort', g.ort + (g.kreis ? ' · ' + g.kreis : ''));\n\n    const koord = document.createElement('span');\n    const a = document.createElement('a');\n    a.href = 'https://www.openstreetmap.org/?mlat=' + g.lat + '&mlon=' + g.lon + '#map=17/' + g.lat + '/' + g.lon;\n    a.target = '_blank'; a.rel = 'noreferrer';\n    a.textContent = Number(g.lat).toFixed(5) + ', ' + Number(g.lon).toFixed(5);\n    const m = document.createElement('span');\n    m.className = 'marke' + (g.genau === 'GPS' ? ' gps' : '');\n    m.textContent = g.genau === 'GPS' ? 'aus GPS — auf Meter genau' : 'aus der Ortssuche — Stadtmitte';\n    koord.append(a, m);\n    zeile('Koordinaten', '', koord);\n\n    zeile('Zeitzone des Geräts', g.tz);\n    zeile('Meldungen', artenText(g.arten));\n    zeile('Angemeldet seit', zeit(g.seit));\n    zeile('Letzte Meldung', g.zuletzt\n      ? zeit(g.zuletzt) + (g.letzteArt ? ' (' + g.letzteArt + ')' : '')\n      : 'noch keine verschickt');\n\n    const notiz = document.createElement('div');\n    notiz.className = 'notiz';\n    const feld = document.createElement('input');\n    feld.value = g.notiz; feld.placeholder = 'Notiz, z. B. iPad Küche'; feld.maxLength = 40;\n    const knopf = document.createElement('button');\n    knopf.className = 'klein'; knopf.textContent = 'Merken';\n    knopf.onclick = async () => {\n      knopf.disabled = true;\n      try { await ruf('/uebersicht/notiz', { key: g.key, notiz: feld.value });\n            b.textContent = feld.value || ('Gerät ' + (i + 1)); knopf.textContent = 'Gemerkt'; }\n      catch (e) { knopf.textContent = e.message; }\n      finally { setTimeout(() => { knopf.textContent = 'Merken'; knopf.disabled = false; }, 1600); }\n    };\n    notiz.append(feld, knopf);\n\n    // Nachricht von Hand an genau dieses Gerät\n    const senden = document.createElement('div');\n    senden.className = 'senden';\n    const lab = document.createElement('span');\n    lab.textContent = 'Nachricht an dieses Gerät';\n    const z1 = document.createElement('div'); z1.className = 'zeile';\n    const titel = document.createElement('input');\n    titel.placeholder = 'Titel (sonst „Wetterfunk\")'; titel.maxLength = 60;\n    z1.append(titel);\n    const z2 = document.createElement('div'); z2.className = 'zeile';\n    const txt = document.createElement('input');\n    txt.placeholder = 'Text'; txt.maxLength = 180;\n    const ab = document.createElement('button');\n    ab.className = 'klein'; ab.textContent = 'Senden';\n    z2.append(txt, ab);\n    const fertig = document.createElement('p');\n    fertig.className = 'fertig';\n    ab.onclick = async () => {\n      if (!txt.value.trim()) { fertig.textContent = 'Text fehlt.'; return; }\n      ab.disabled = true; fertig.textContent = 'unterwegs…';\n      try {\n        await ruf('/uebersicht/senden', { key: g.key, titel: titel.value, text: txt.value });\n        fertig.textContent = 'Zugestellt.';\n        txt.value = ''; titel.value = '';\n      } catch (e) {\n        fertig.textContent = e.message;\n        if (/nicht mehr angemeldet/.test(e.message)) k.classList.add('aus');\n      } finally {\n        ab.disabled = false;\n        setTimeout(() => { fertig.textContent = ''; }, 6000);\n      }\n    };\n    senden.append(lab, z1, z2, fertig);\n\n    k.append(kopf, dl, notiz, senden);\n    box.append(k);\n  });\n\n  box.hidden = false;\n  const f = $('#fuss');\n  f.textContent = d.geraete.length + ' Gerät(e) angemeldet. Gespeichert wird nur, was zum '\n    + 'Verschicken einer Meldung nötig ist: Ort, Zeitzone und die Adresse des Push-Dienstes. '\n    + 'Keine Namen, keine Konten, kein Verlauf. Dazu ein Zeitstempel höchstens alle sechs '\n    + 'Stunden, damit sich alte von frischen Angaben unterscheiden lassen. Die Koordinaten '\n    + 'aktualisieren sich, wenn die Person die App öffnet — es ist kein laufender Standort.';\n  f.hidden = false;\n}\n\nasync function laden() {\n  $('#fehler').textContent = '';\n  try {\n    const d = await ruf('/uebersicht/daten', {});\n    $('#tor').hidden = true;\n    zeichne(d);\n  } catch (e) {\n    pw = '';\n    $('#fehler').textContent = e.message;\n  }\n}\n\n$('#rein').onclick = () => { pw = $('#pw').value; laden(); };\n$('#pw').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#rein').click(); });\n</script>\n</div></body></html>",
+  "netz": [],
+  "kv": {},
+  "r2": {}
+ }
+}

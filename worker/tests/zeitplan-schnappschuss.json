@@ -1,0 +1,368 @@
+{
+ "Wache mittags": {
+  "netz": [
+   "GET https://api.open-meteo.com/v1/forecast?latitude=48.49&longitude=9.2&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=48.51&longitude=9.05&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=48.52&longitude=9.06&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=52.5&longitude=13.3&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.4&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=53.55&longitude=10&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T11%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T12%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T13%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T13%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3130,52.4700,13.4130,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3130,52.4700,13.4130,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3130,52.4700,13.4130,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A20%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3130,52.4700,13.4130,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4475,13.4500,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4475,13.4500,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4475,13.4500,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A20%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4475,13.4500,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A20%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4925,13.4500,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4925,13.4500,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4925,13.4500,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A20%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4925,13.4500,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3870,52.4700,13.4870,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3870,52.4700,13.4870,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3870,52.4700,13.4870,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A20%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3870,52.4700,13.4870,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0100,48.4700,9.1100,48.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A30%3A00.000Z",
+   "GET https://wetterfunk.florian-s-thiel.workers.dev/dwdverlauf?lat=48.520&lon=9.060",
+   "GET https://wetterfunk.florian-s-thiel.workers.dev/dwdverlauf?lat=52.520&lon=13.400",
+   "GET https://wetterfunk.florian-s-thiel.workers.dev/dwdverlauf?lat=53.550&lon=10.000",
+   "GET https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json",
+   "POST https://api.sandbox.push.apple.com/3/device/abababababababababababababababababababababababababababababababab {\"aps\":{\"alert\":{\"title\":\"Es regnet\",\"body\":\"Hält mindestens die nächste halbe Stunde an · kleiner Schirm genügt · Radar\"},\"sound\":\"default\",\"thread-id\":\"regen\"},\"art\":\"ende\"}",
+   "POST https://fcm.googleapis.com/fcm/send/tue",
+   "POST https://fcm.googleapis.com/fcm/send/weg"
+  ],
+  "kv": {
+   "abo:a:tuebingen": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/tue\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"kreis\":\"Kreis Tübingen\",\"tz\":\"Europe/Berlin\",\"zuletzt\":1784116950000,\"warnGemeldet\":[{\"k\":\"1|heftiger starkregen\",\"level\":3,\"wann\":1784116950000}]}",
+   "abo:b:berlin": "{\"abo\":{\"endpoint\":\"apns:abababababababababababababababababababababababababababababababab\",\"apns\":\"abababababababababababababababababababababababababababababababab\",\"thema\":\"de.florianthiel.wetterfunk\",\"umgebung\":\"development\"},\"lat\":52.52,\"lon\":13.4,\"ort\":\"Berlin\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true,\"warnungen\":false},\"zuletzt\":1784116950000,\"gemeldet\":{\"art\":\"haelt\",\"ende\":1784119200000,\"wann\":1784116950000,\"regnete\":true,\"leicht\":false}}",
+   "abo:c:hamburg": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/ham\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":53.55,\"lon\":10,\"ort\":\"Hamburg\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true,\"warnungen\":true}}",
+   "abo:d:nacht": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/nacht\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"tz\":\"Pacific/Auckland\",\"nachtruhe\":true,\"arten\":{\"regen\":true}}",
+   "abo:e:kuerzlich": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/kurz\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.51,\"lon\":9.05,\"ort\":\"Rottenburg\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true},\"zuletzt\":1784116650000}",
+   "abo:g:himmel": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/himmel\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":false,\"warnungen\":false,\"aufgang\":true,\"hoechststand\":true,\"untergang\":true,\"mondaufgang\":true}}",
+   "abo:h:alt": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/alt\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":52.5,\"lon\":13.3,\"ort\":\"Berlin\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true},\"gemeldet\":{\"art\":\"ende\",\"start\":1784113350000,\"ende\":1784118450000,\"wann\":1784115150000}}",
+   "apns:jwt": "JWT",
+   "radar:aktiv": "1784115150000",
+   "wach:2026-07-15": "{\"eintraege\":[{\"t\":1784116950000,\"o\":\"52.52,13.40\",\"art\":\"obs\",\"nass\":false,\"mm\":0},{\"t\":1784116950000,\"o\":\"52.52,13.40\",\"art\":\"meldung\",\"typ\":\"ende\"},{\"t\":1784116950000,\"o\":\"53.55,10.00\",\"art\":\"obs\",\"nass\":false,\"mm\":0},{\"t\":1784116950000,\"o\":\"48.52,9.06\",\"art\":\"obs\",\"nass\":false,\"mm\":0}]}"
+  },
+  "r2": {
+   "bild/2026-07-15T11:55:00.000Z": "bytes:12",
+   "fc/2026-07-15T12:00:00.000Z": "bytes:12",
+   "fc/2026-07-15T12:30:00.000Z": "bytes:12",
+   "fc/2026-07-15T13:00:00.000Z": "bytes:12",
+   "fc/2026-07-15T13:30:00.000Z": "bytes:12"
+  }
+ },
+ "Wache 25 Min später": {
+  "netz": [
+   "GET https://api.open-meteo.com/v1/forecast?latitude=48.51&longitude=9.05&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=48.52&longitude=9.06&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=48.52&longitude=9.06&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=52.5&longitude=13.3&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.4&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=53.55&longitude=10&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T12%3A20%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T12%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T13%3A20%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T13%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T14%3A20%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A25%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=8.9660,48.4600,9.0660,48.5600&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A45%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=8.9660,48.4600,9.0660,48.5600&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=8.9760,48.4700,9.0760,48.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A45%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=8.9760,48.4700,9.0760,48.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0000,48.4375,9.1000,48.5375&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A45%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0000,48.4375,9.1000,48.5375&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0000,48.4600,9.1000,48.5600&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A25%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0000,48.4600,9.1000,48.5600&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A45%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0000,48.4600,9.1000,48.5600&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0000,48.4825,9.1000,48.5825&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A45%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0000,48.4825,9.1000,48.5825&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0100,48.4475,9.1100,48.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A45%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0100,48.4475,9.1100,48.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0100,48.4700,9.1100,48.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A25%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0100,48.4700,9.1100,48.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A45%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0100,48.4700,9.1100,48.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0100,48.4925,9.1100,48.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A45%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0100,48.4925,9.1100,48.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0340,48.4600,9.1340,48.5600&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A45%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0340,48.4600,9.1340,48.5600&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0440,48.4700,9.1440,48.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A45%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0440,48.4700,9.1440,48.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A25%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A55%3A00.000Z",
+   "GET https://wetterfunk.florian-s-thiel.workers.dev/dwdverlauf?lat=48.520&lon=9.060",
+   "GET https://wetterfunk.florian-s-thiel.workers.dev/dwdverlauf?lat=52.520&lon=13.400",
+   "GET https://wetterfunk.florian-s-thiel.workers.dev/dwdverlauf?lat=53.550&lon=10.000",
+   "GET https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json",
+   "POST https://api.sandbox.push.apple.com/3/device/abababababababababababababababababababababababababababababababab {\"aps\":{\"alert\":{\"title\":\"Von oben kommt nichts mehr\",\"body\":\"Trocken, es kommt nichts nach\"},\"sound\":\"default\",\"thread-id\":\"regen\"},\"art\":\"vorbei\"}"
+  ],
+  "kv": {
+   "abo:a:tuebingen": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/tue\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"kreis\":\"Kreis Tübingen\",\"tz\":\"Europe/Berlin\",\"zuletzt\":1784116950000,\"warnGemeldet\":[{\"k\":\"1|heftiger starkregen\",\"level\":3,\"wann\":1784116950000}]}",
+   "abo:b:berlin": "{\"abo\":{\"endpoint\":\"apns:abababababababababababababababababababababababababababababababab\",\"apns\":\"abababababababababababababababababababababababababababababababab\",\"thema\":\"de.florianthiel.wetterfunk\",\"umgebung\":\"development\"},\"lat\":52.52,\"lon\":13.4,\"ort\":\"Berlin\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true,\"warnungen\":false},\"zuletzt\":1784118450000,\"gemeldet\":{\"art\":\"vorbei\",\"wann\":1784118450000,\"regnete\":false}}",
+   "abo:c:hamburg": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/ham\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":53.55,\"lon\":10,\"ort\":\"Hamburg\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true,\"warnungen\":true}}",
+   "abo:d:nacht": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/nacht\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"tz\":\"Pacific/Auckland\",\"nachtruhe\":true,\"arten\":{\"regen\":true}}",
+   "abo:e:kuerzlich": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/kurz\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.51,\"lon\":9.05,\"ort\":\"Rottenburg\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true},\"zuletzt\":1784116650000}",
+   "abo:g:himmel": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/himmel\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":false,\"warnungen\":false,\"aufgang\":true,\"hoechststand\":true,\"untergang\":true,\"mondaufgang\":true}}",
+   "abo:h:alt": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/alt\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":52.5,\"lon\":13.3,\"ort\":\"Berlin\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true},\"gemeldet\":{\"art\":\"ende\",\"start\":1784113350000,\"ende\":1784118450000,\"wann\":1784115150000}}",
+   "apns:jwt": "JWT",
+   "index:abos": "[\"abo:a:tuebingen\",\"abo:b:berlin\",\"abo:c:hamburg\",\"abo:d:nacht\",\"abo:e:kuerzlich\",\"abo:g:himmel\",\"abo:h:alt\"]",
+   "radar:aktiv": "1784115150000",
+   "wach:2026-07-15": "{\"eintraege\":[{\"t\":1784116950000,\"o\":\"52.52,13.40\",\"art\":\"obs\",\"nass\":false,\"mm\":0},{\"t\":1784116950000,\"o\":\"52.52,13.40\",\"art\":\"meldung\",\"typ\":\"ende\"},{\"t\":1784116950000,\"o\":\"53.55,10.00\",\"art\":\"obs\",\"nass\":false,\"mm\":0},{\"t\":1784116950000,\"o\":\"48.52,9.06\",\"art\":\"obs\",\"nass\":false,\"mm\":0},{\"t\":1784118450000,\"o\":\"48.52,9.06\",\"art\":\"unterdrueckt\",\"typ\":\"start\"},{\"t\":1784118450000,\"o\":\"52.52,13.40\",\"art\":\"meldung\",\"typ\":\"vorbei\"},{\"t\":1784118450000,\"o\":\"48.51,9.05\",\"art\":\"obs\",\"nass\":false,\"mm\":0},{\"t\":1784118450000,\"o\":\"48.51,9.05\",\"art\":\"unterdrueckt\",\"typ\":\"start\"}]}"
+  },
+  "r2": {
+   "bild/2026-07-15T11:55:00.000Z": "bytes:12",
+   "bild/2026-07-15T12:20:00.000Z": "bytes:12",
+   "fc/2026-07-15T12:00:00.000Z": "bytes:12",
+   "fc/2026-07-15T12:30:00.000Z": "bytes:12",
+   "fc/2026-07-15T12:50:00.000Z": "bytes:12",
+   "fc/2026-07-15T13:00:00.000Z": "bytes:12",
+   "fc/2026-07-15T13:20:00.000Z": "bytes:12",
+   "fc/2026-07-15T13:30:00.000Z": "bytes:12",
+   "fc/2026-07-15T13:50:00.000Z": "bytes:12",
+   "fc/2026-07-15T14:20:00.000Z": "bytes:12"
+  }
+ },
+ "Wache abends": {
+  "netz": [
+   "GET https://api.open-meteo.com/v1/forecast?latitude=48.49&longitude=9.2&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=48.51&longitude=9.05&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=48.52&longitude=9.06&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=52.5&longitude=13.3&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.4&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=53.55&longitude=10&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T18%3A25%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3130,52.4700,13.4130,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3130,52.4700,13.4130,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A40%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3130,52.4700,13.4130,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3130,52.4700,13.4130,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T19%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4475,13.4500,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4475,13.4500,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A40%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4475,13.4500,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4475,13.4500,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T19%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A40%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T19%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T19%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4925,13.4500,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4925,13.4500,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A40%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4925,13.4500,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4925,13.4500,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T19%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3870,52.4700,13.4870,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3870,52.4700,13.4870,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A40%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3870,52.4700,13.4870,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A50%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3870,52.4700,13.4870,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T19%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0100,48.4700,9.1100,48.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T18%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T19%3A00%3A00.000Z",
+   "GET https://wetterfunk.florian-s-thiel.workers.dev/dwdverlauf?lat=48.520&lon=9.060",
+   "GET https://wetterfunk.florian-s-thiel.workers.dev/dwdverlauf?lat=52.520&lon=13.400",
+   "GET https://wetterfunk.florian-s-thiel.workers.dev/dwdverlauf?lat=53.550&lon=10.000",
+   "GET https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json",
+   "POST https://api.sandbox.push.apple.com/3/device/abababababababababababababababababababababababababababababababab {\"aps\":{\"alert\":{\"title\":\"Es regnet\",\"body\":\"Hält mindestens die nächste halbe Stunde an · kleiner Schirm genügt · Radar\"},\"sound\":\"default\",\"thread-id\":\"regen\"},\"art\":\"ende\"}",
+   "POST https://fcm.googleapis.com/fcm/send/kurz",
+   "POST https://fcm.googleapis.com/fcm/send/nacht",
+   "POST https://fcm.googleapis.com/fcm/send/tue",
+   "POST https://fcm.googleapis.com/fcm/send/weg"
+  ],
+  "kv": {
+   "abo:a:tuebingen": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/tue\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"kreis\":\"Kreis Tübingen\",\"tz\":\"Europe/Berlin\",\"zuletzt\":1784140260000,\"warnGemeldet\":[{\"k\":\"1|heftiger starkregen\",\"level\":3,\"wann\":1784140260000}]}",
+   "abo:b:berlin": "{\"abo\":{\"endpoint\":\"apns:abababababababababababababababababababababababababababababababab\",\"apns\":\"abababababababababababababababababababababababababababababababab\",\"thema\":\"de.florianthiel.wetterfunk\",\"umgebung\":\"development\"},\"lat\":52.52,\"lon\":13.4,\"ort\":\"Berlin\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true,\"warnungen\":false},\"zuletzt\":1784140260000,\"gemeldet\":{\"art\":\"haelt\",\"ende\":1784142600000,\"wann\":1784140260000,\"regnete\":true,\"leicht\":false}}",
+   "abo:c:hamburg": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/ham\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":53.55,\"lon\":10,\"ort\":\"Hamburg\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true,\"warnungen\":true}}",
+   "abo:d:nacht": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/nacht\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"tz\":\"Pacific/Auckland\",\"nachtruhe\":true,\"arten\":{\"regen\":true},\"zuletzt\":1784140260000,\"gemeldet\":{\"art\":\"start\",\"start\":1784142000000,\"vorlauf\":29,\"wann\":1784140260000,\"regnete\":false}}",
+   "abo:e:kuerzlich": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/kurz\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.51,\"lon\":9.05,\"ort\":\"Rottenburg\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true},\"zuletzt\":1784140260000,\"gemeldet\":{\"art\":\"start\",\"start\":1784142000000,\"vorlauf\":29,\"wann\":1784140260000,\"regnete\":false}}",
+   "abo:f:weg": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/weg\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.49,\"lon\":9.2,\"ort\":\"Reutlingen\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true},\"zuletzt\":1784140260000,\"gemeldet\":{\"art\":\"start\",\"start\":1784142000000,\"vorlauf\":29,\"wann\":1784140260000,\"regnete\":false}}",
+   "abo:g:himmel": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/himmel\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":false,\"warnungen\":false,\"aufgang\":true,\"hoechststand\":true,\"untergang\":true,\"mondaufgang\":true}}",
+   "abo:h:alt": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/alt\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":52.5,\"lon\":13.3,\"ort\":\"Berlin\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true},\"gemeldet\":{\"art\":\"ende\",\"start\":1784113350000,\"ende\":1784118450000,\"wann\":1784115150000}}",
+   "apns:jwt": "JWT",
+   "index:abos": "[\"abo:a:tuebingen\",\"abo:b:berlin\",\"abo:c:hamburg\",\"abo:d:nacht\",\"abo:e:kuerzlich\",\"abo:f:weg\",\"abo:g:himmel\",\"abo:h:alt\"]",
+   "wach:2026-07-15": "{\"eintraege\":[{\"t\":1784140260000,\"o\":\"52.52,13.40\",\"art\":\"obs\",\"nass\":false,\"mm\":0},{\"t\":1784140260000,\"o\":\"52.52,13.40\",\"art\":\"meldung\",\"typ\":\"ende\"},{\"t\":1784140260000,\"o\":\"53.55,10.00\",\"art\":\"obs\",\"nass\":false,\"mm\":0},{\"t\":1784140260000,\"o\":\"48.52,9.06\",\"art\":\"obs\",\"nass\":false,\"mm\":0},{\"t\":1784140260000,\"o\":\"48.52,9.06\",\"art\":\"meldung\",\"typ\":\"start\"},{\"t\":1784140260000,\"o\":\"48.51,9.05\",\"art\":\"meldung\",\"typ\":\"start\"},{\"t\":1784140260000,\"o\":\"48.49,9.20\",\"art\":\"meldung\",\"typ\":\"start\"}]}"
+  },
+  "r2": {
+   "bild/2026-07-15T18:25:00.000Z": "bytes:12"
+  }
+ },
+ "Wache morgens": {
+  "netz": [
+   "GET https://api.open-meteo.com/v1/forecast?latitude=48.49&longitude=9.2&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=48.51&longitude=9.05&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=48.52&longitude=9.06&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=52.5&longitude=13.3&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.4&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://api.open-meteo.com/v1/forecast?latitude=53.55&longitude=10&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T03%3A10%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3130,52.4700,13.4130,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A15%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3130,52.4700,13.4130,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A25%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3130,52.4700,13.4130,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A35%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3130,52.4700,13.4130,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A45%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4475,13.4500,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A15%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4475,13.4500,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A25%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4475,13.4500,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A35%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4475,13.4500,52.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A45%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A15%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A15%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A25%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A35%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A45%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4700,13.4500,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A45%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4925,13.4500,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A15%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4925,13.4500,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A25%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4925,13.4500,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A35%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3500,52.4925,13.4500,52.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A45%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3870,52.4700,13.4870,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A15%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3870,52.4700,13.4870,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A25%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3870,52.4700,13.4870,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A35%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=13.3870,52.4700,13.4870,52.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A45%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0100,48.4700,9.1100,48.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A15%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A15%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.9500,53.5000,10.0500,53.6000&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T03%3A45%3A00.000Z",
+   "GET https://wetterfunk.florian-s-thiel.workers.dev/dwdverlauf?lat=48.520&lon=9.060",
+   "GET https://wetterfunk.florian-s-thiel.workers.dev/dwdverlauf?lat=52.520&lon=13.400",
+   "GET https://wetterfunk.florian-s-thiel.workers.dev/dwdverlauf?lat=53.550&lon=10.000",
+   "GET https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json",
+   "POST https://api.sandbox.push.apple.com/3/device/abababababababababababababababababababababababababababababababab {\"aps\":{\"alert\":{\"title\":\"Es regnet\",\"body\":\"Hält mindestens die nächste halbe Stunde an · kleiner Schirm genügt · Radar\"},\"sound\":\"default\",\"thread-id\":\"regen\"},\"art\":\"ende\"}",
+   "POST https://fcm.googleapis.com/fcm/send/himmel",
+   "POST https://fcm.googleapis.com/fcm/send/nacht",
+   "POST https://fcm.googleapis.com/fcm/send/tue",
+   "POST https://fcm.googleapis.com/fcm/send/weg"
+  ],
+  "kv": {
+   "abo:a:tuebingen": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/tue\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"kreis\":\"Kreis Tübingen\",\"tz\":\"Europe/Berlin\",\"zuletzt\":1784085420000,\"warnGemeldet\":[{\"k\":\"1|heftiger starkregen\",\"level\":3,\"wann\":1784085420000}]}",
+   "abo:b:berlin": "{\"abo\":{\"endpoint\":\"apns:abababababababababababababababababababababababababababababababab\",\"apns\":\"abababababababababababababababababababababababababababababababab\",\"thema\":\"de.florianthiel.wetterfunk\",\"umgebung\":\"development\"},\"lat\":52.52,\"lon\":13.4,\"ort\":\"Berlin\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true,\"warnungen\":false},\"zuletzt\":1784085420000,\"gemeldet\":{\"art\":\"haelt\",\"ende\":1784087700000,\"wann\":1784085420000,\"regnete\":true,\"leicht\":false}}",
+   "abo:c:hamburg": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/ham\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":53.55,\"lon\":10,\"ort\":\"Hamburg\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true,\"warnungen\":true}}",
+   "abo:d:nacht": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/nacht\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"tz\":\"Pacific/Auckland\",\"nachtruhe\":true,\"arten\":{\"regen\":true},\"zuletzt\":1784085420000,\"gemeldet\":{\"art\":\"start\",\"start\":1784087100000,\"vorlauf\":28,\"wann\":1784085420000,\"regnete\":false}}",
+   "abo:e:kuerzlich": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/kurz\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.51,\"lon\":9.05,\"ort\":\"Rottenburg\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true},\"zuletzt\":1784116650000}",
+   "abo:f:weg": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/weg\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.49,\"lon\":9.2,\"ort\":\"Reutlingen\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true},\"zuletzt\":1784085420000,\"gemeldet\":{\"art\":\"start\",\"start\":1784087100000,\"vorlauf\":28,\"wann\":1784085420000,\"regnete\":false}}",
+   "abo:g:himmel": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/himmel\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":false,\"warnungen\":false,\"aufgang\":true,\"hoechststand\":true,\"untergang\":true,\"mondaufgang\":true},\"zuletzt\":1784085420000,\"himmelGemeldet\":[\"2026-07-15:aufgang\"]}",
+   "abo:h:alt": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/alt\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":52.5,\"lon\":13.3,\"ort\":\"Berlin\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true},\"gemeldet\":{\"art\":\"ende\",\"start\":1784113350000,\"ende\":1784118450000,\"wann\":1784115150000}}",
+   "index:abos": "[\"abo:a:tuebingen\",\"abo:b:berlin\",\"abo:c:hamburg\",\"abo:d:nacht\",\"abo:e:kuerzlich\",\"abo:f:weg\",\"abo:g:himmel\",\"abo:h:alt\"]",
+   "wach:2026-07-15": "{\"eintraege\":[{\"t\":1784085420000,\"o\":\"52.52,13.40\",\"art\":\"obs\",\"nass\":false,\"mm\":0},{\"t\":1784085420000,\"o\":\"52.52,13.40\",\"art\":\"meldung\",\"typ\":\"ende\"},{\"t\":1784085420000,\"o\":\"53.55,10.00\",\"art\":\"obs\",\"nass\":false,\"mm\":0},{\"t\":1784085420000,\"o\":\"48.52,9.06\",\"art\":\"obs\",\"nass\":false,\"mm\":0},{\"t\":1784085420000,\"o\":\"48.52,9.06\",\"art\":\"meldung\",\"typ\":\"start\"},{\"t\":1784085420000,\"o\":\"48.49,9.20\",\"art\":\"meldung\",\"typ\":\"start\"}]}"
+  },
+  "r2": {
+   "bild/2026-07-15T03:10:00.000Z": "bytes:12"
+  }
+ },
+ "Wache ohne Apple-Schlüssel": {
+  "netz": [
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T11%3A55%3A00.000Z",
+   "GET https://wetterfunk.florian-s-thiel.workers.dev/dwdverlauf?lat=52.520&lon=13.400",
+   "GET https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json"
+  ],
+  "kv": {
+   "abo:b:berlin": "{\"abo\":{\"endpoint\":\"apns:abababababababababababababababababababababababababababababababab\",\"apns\":\"abababababababababababababababababababababababababababababababab\",\"thema\":\"de.florianthiel.wetterfunk\",\"umgebung\":\"development\"},\"lat\":52.52,\"lon\":13.4,\"ort\":\"Berlin\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true,\"warnungen\":false}}",
+   "index:abos": "[\"abo:b:berlin\"]"
+  },
+  "r2": {
+   "bild/2026-07-15T11:55:00.000Z": "bytes:12"
+  }
+ },
+ "Wache ohne Abos": {
+  "netz": [
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T11%3A55%3A00.000Z"
+  ],
+  "kv": {
+   "index:abos": "[]"
+  },
+  "r2": {
+   "bild/2026-07-15T11:55:00.000Z": "bytes:12"
+  }
+ },
+ "Wache Warnungen weg": {
+  "netz": [
+   "GET https://api.open-meteo.com/v1/forecast?latitude=48.52&longitude=9.06&timezone=auto&minutely_15=precipitation&hourly=precipitation_probability&forecast_days=2",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T11%3A55%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=8.9760,48.4700,9.0760,48.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=8.9760,48.4700,9.0760,48.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A40%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0100,48.4475,9.1100,48.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0100,48.4475,9.1100,48.5475&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A40%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0100,48.4700,9.1100,48.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A00%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0100,48.4700,9.1100,48.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0100,48.4700,9.1100,48.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A40%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0100,48.4925,9.1100,48.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0100,48.4925,9.1100,48.5925&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A40%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0440,48.4700,9.1440,48.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A30%3A00.000Z",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=dwd:Radar_rv_product_1x1km_ger&query_layers=dwd:Radar_rv_product_1x1km_ger&crs=CRS:84&bbox=9.0440,48.4700,9.1440,48.5700&width=101&height=101&i=50&j=50&info_format=application/json&time=2026-07-15T12%3A40%3A00.000Z",
+   "GET https://wetterfunk.florian-s-thiel.workers.dev/dwdverlauf?lat=48.520&lon=9.060",
+   "GET https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json"
+  ],
+  "kv": {
+   "abo:a:tuebingen": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/tue\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"kreis\":\"Kreis Tübingen\",\"tz\":\"Europe/Berlin\"}",
+   "index:abos": "[\"abo:a:tuebingen\"]",
+   "wach:2026-07-15": "{\"eintraege\":[{\"t\":1784116950000,\"o\":\"48.52,9.06\",\"art\":\"obs\",\"nass\":false,\"mm\":0},{\"t\":1784116950000,\"o\":\"48.52,9.06\",\"art\":\"unterdrueckt\",\"typ\":\"start\"}]}"
+  },
+  "r2": {
+   "bild/2026-07-15T11:55:00.000Z": "bytes:12"
+  }
+ },
+ "Nachtlauf": {
+  "netz": [
+   "GET https://api.brightsky.dev/weather?lat=48.52&lon=9.06&date=2026-06-03&last_date=2026-07-15&tz=Europe/Berlin",
+   "GET https://api.brightsky.dev/weather?lat=52.52&lon=13.4&date=2026-06-03&last_date=2026-07-15&tz=Europe/Berlin",
+   "GET https://archive-api.open-meteo.com/v1/archive?latitude=48.52&longitude=9.06&timezone=Europe%2FBerlin&hourly=cloud_cover%2Cis_day&start_date=2026-07-14&end_date=2026-07-14",
+   "GET https://archive-api.open-meteo.com/v1/archive?latitude=52.52&longitude=13.4&timezone=Europe%2FBerlin&hourly=cloud_cover%2Cis_day&start_date=2026-07-14&end_date=2026-07-14",
+   "GET https://previous-runs-api.open-meteo.com/v1/forecast?latitude=48.52&longitude=9.06&timezone=Europe%2FBerlin&hourly=temperature_2m_previous_day1%2Cprecipitation_previous_day1%2Ccloud_cover_previous_day1%2Csunshine_duration_previous_day1&models=icon_d2%2Cicon_eu%2Cecmwf_ifs025%2Cgfs_seamless%2Cukmo_seamless%2Cmeteofrance_seamless&past_days=44&forecast_days=1",
+   "GET https://previous-runs-api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.4&timezone=Europe%2FBerlin&hourly=temperature_2m_previous_day1%2Cprecipitation_previous_day1%2Ccloud_cover_previous_day1%2Csunshine_duration_previous_day1&models=icon_d2%2Cicon_eu%2Cecmwf_ifs025%2Cgfs_seamless%2Cukmo_seamless%2Cmeteofrance_seamless&past_days=44&forecast_days=1"
+  ],
+  "kv": {
+   "abo:a:tuebingen": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/tue\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"kreis\":\"Kreis Tübingen\",\"tz\":\"Europe/Berlin\"}",
+   "abo:b:berlin": "{\"abo\":{\"endpoint\":\"apns:abababababababababababababababababababababababababababababababab\",\"apns\":\"abababababababababababababababababababababababababababababababab\",\"thema\":\"de.florianthiel.wetterfunk\",\"umgebung\":\"development\"},\"lat\":52.52,\"lon\":13.4,\"ort\":\"Berlin\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true,\"warnungen\":false}}",
+   "abo:c:hamburg": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/ham\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":53.55,\"lon\":10,\"ort\":\"Hamburg\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true,\"warnungen\":true}}",
+   "abo:d:nacht": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/nacht\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"tz\":\"Pacific/Auckland\",\"nachtruhe\":true,\"arten\":{\"regen\":true}}",
+   "abo:e:kuerzlich": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/kurz\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.51,\"lon\":9.05,\"ort\":\"Rottenburg\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true},\"zuletzt\":1784116650000}",
+   "abo:f:weg": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/weg\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.49,\"lon\":9.2,\"ort\":\"Reutlingen\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true}}",
+   "abo:g:himmel": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/himmel\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":false,\"warnungen\":false,\"aufgang\":true,\"hoechststand\":true,\"untergang\":true,\"mondaufgang\":true}}",
+   "abo:h:alt": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/alt\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":52.5,\"lon\":13.3,\"ort\":\"Berlin\",\"tz\":\"Europe/Berlin\",\"arten\":{\"regen\":true},\"gemeldet\":{\"art\":\"ende\",\"start\":1784113350000,\"ende\":1784118450000,\"wann\":1784115150000}}",
+   "index:abos": "[\"abo:a:tuebingen\",\"abo:b:berlin\",\"abo:c:hamburg\",\"abo:d:nacht\",\"abo:e:kuerzlich\",\"abo:f:weg\",\"abo:g:himmel\",\"abo:h:alt\"]",
+   "index:abweichung": "{\"wann\":\"2026-07-15T03:20:00.000Z\",\"vorher\":[\"abo:a:tuebingen\"],\"nachher\":[\"abo:a:tuebingen\",\"abo:b:berlin\",\"abo:c:hamburg\",\"abo:d:nacht\",\"abo:e:kuerzlich\",\"abo:f:weg\",\"abo:g:himmel\",\"abo:h:alt\"]}"
+  },
+  "r2": {
+   "bild/2026-07-15T02:20:00.000Z": "NEU",
+   "bild/kaputt": "X"
+  }
+ },
+ "Nachzügler 04:00": {
+  "netz": [
+   "GET https://api.brightsky.dev/weather?lat=48.5216&lon=9.0576&date=2026-06-03&last_date=2026-07-15&tz=Europe/Berlin",
+   "GET https://archive-api.open-meteo.com/v1/archive?latitude=48.5216&longitude=9.0576&timezone=Europe%2FBerlin&hourly=cloud_cover%2Cis_day&start_date=2026-07-14&end_date=2026-07-14",
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T03%3A55%3A00.000Z",
+   "GET https://previous-runs-api.open-meteo.com/v1/forecast?latitude=48.5216&longitude=9.0576&timezone=Europe%2FBerlin&hourly=temperature_2m_previous_day1%2Cprecipitation_previous_day1%2Ccloud_cover_previous_day1%2Csunshine_duration_previous_day1&models=icon_d2%2Cicon_eu%2Cecmwf_ifs025%2Cgfs_seamless%2Cukmo_seamless%2Cmeteofrance_seamless&past_days=44&forecast_days=1",
+   "GET https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json"
+  ],
+  "kv": {
+   "index:abos": "[]",
+   "index:abweichung": "{\"wann\":\"2026-07-15T04:01:00.000Z\",\"vorher\":[\"abo:x\"],\"nachher\":[]}"
+  },
+  "r2": {
+   "bild/2026-07-15T03:55:00.000Z": "bytes:12"
+  }
+ },
+ "Abgleich 12:31": {
+  "netz": [
+   "GET https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.1.1&request=GetMap&layers=dwd%3ARadar_rv_product_1x1km_ger&srs=EPSG%3A3857&format=image%2Fpng&transparent=true&styles=&bbox=612257,5942074,1725452,7459517&width=1024&height=1396&time=2026-07-15T12%3A25%3A00.000Z",
+   "GET https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json"
+  ],
+  "kv": {
+   "abo:y": "{\"lat\":1}",
+   "index:abos": "[\"abo:y\"]",
+   "index:abweichung": "{\"wann\":\"2026-07-15T12:31:00.000Z\",\"vorher\":[\"abo:x\"],\"nachher\":[\"abo:y\"]}"
+  },
+  "r2": {
+   "bild/2026-07-15T12:25:00.000Z": "bytes:12"
+  }
+ }
+}

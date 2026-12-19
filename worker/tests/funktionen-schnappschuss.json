@@ -1,0 +1,815 @@
+{
+ "radarStufe": [
+  {
+   "staerke": "ein paar Tropfen",
+   "rat": "Kapuze reicht",
+   "leicht": true
+  },
+  {
+   "staerke": "ein paar Tropfen",
+   "rat": "Kapuze reicht",
+   "leicht": true
+  },
+  {
+   "staerke": "leichter Regen",
+   "rat": "kleiner Schirm genügt",
+   "leicht": false
+  },
+  {
+   "staerke": "leichter Regen",
+   "rat": "kleiner Schirm genügt",
+   "leicht": false
+  },
+  {
+   "staerke": "Regen",
+   "rat": "Schirm mitnehmen",
+   "leicht": false
+  },
+  {
+   "staerke": "Regen",
+   "rat": "Schirm mitnehmen",
+   "leicht": false
+  },
+  {
+   "staerke": "kräftiger Regen",
+   "rat": "ohne Schirm sofort nass",
+   "leicht": false
+  },
+  {
+   "staerke": "kräftiger Regen",
+   "rat": "ohne Schirm sofort nass",
+   "leicht": false
+  }
+ ],
+ "aboSchluessel": [
+  "abo:1qo1q02:piscomfcmsendabcdef",
+  "abo:kcqzza:abababababababababababab",
+  "abo:3c:x"
+ ],
+ "glatt": [
+  "reutlingen",
+  "weissenburg",
+  "osstal gemeinde",
+  "",
+  ""
+ ],
+ "stufeVon": [
+  {
+   "wort": "Extremes Unwetter",
+   "dringend": true
+  },
+  {
+   "wort": "Unwetterwarnung",
+   "dringend": true
+  },
+  {
+   "wort": "Vorabinformation",
+   "dringend": false
+  },
+  {
+   "wort": "Unwetterwarnung",
+   "dringend": true
+  },
+  {
+   "wort": "Warnung",
+   "dringend": false
+  },
+  {
+   "wort": "Warnung",
+   "dringend": false
+  }
+ ],
+ "cors": [
+  {
+   "Access-Control-Allow-Origin": "http://localhost:8099",
+   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+   "Access-Control-Allow-Headers": "content-type",
+   "Access-Control-Max-Age": "86400",
+   "Vary": "Origin"
+  },
+  {
+   "Access-Control-Allow-Origin": "https://tilian86.github.io",
+   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+   "Access-Control-Allow-Headers": "content-type",
+   "Access-Control-Max-Age": "86400",
+   "Vary": "Origin"
+  },
+  {
+   "Access-Control-Allow-Origin": "https://tilian86.github.io",
+   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+   "Access-Control-Allow-Headers": "content-type",
+   "Access-Control-Max-Age": "86400",
+   "Vary": "Origin"
+  }
+ ],
+ "json": {
+  "status": 418,
+  "kopf": [
+   [
+    "access-control-allow-headers",
+    "content-type"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, OPTIONS"
+   ],
+   [
+    "access-control-allow-origin",
+    "https://tilian86.github.io"
+   ],
+   [
+    "access-control-max-age",
+    "86400"
+   ],
+   [
+    "cache-control",
+    "public, max-age=5"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin"
+   ]
+  ],
+  "text": "{\"a\":1}"
+ },
+ "hashText": "5081b355b29a10f6092ff69ad6ae1b95",
+ "warnungMelden": [
+  {
+   "art": "warnung",
+   "dringend": true,
+   "titel": "⚠️ Unwetterwarnung: Heftiger Starkregen",
+   "text": "Kreis Tübingen, bis 18:00 Uhr. Es tritt heftiger Starkregen mit Niederschlagsmengen zwischen 25 l/m² und 40 l/m² pro Stunde auf.",
+   "kennungen": [
+    {
+     "k": "1|heftiger starkregen",
+     "level": 3,
+     "wann": 1784116950000
+    }
+   ]
+  },
+  {
+   "art": "warnung",
+   "dringend": false,
+   "titel": "Warnung: Sturmböen",
+   "text": "Berlin. Es treten Sturmböen auf.",
+   "kennungen": [
+    {
+     "k": "1|sturmböen",
+     "level": 2,
+     "wann": 1784116950000
+    }
+   ]
+  },
+  null,
+  null,
+  {
+   "art": "warnung",
+   "dringend": true,
+   "titel": "⚠️ Unwetterwarnung: Heftiger Starkregen",
+   "text": "Kreis Tübingen, bis 18:00 Uhr. Es tritt heftiger Starkregen mit Niederschlagsmengen zwischen 25 l/m² und 40 l/m² pro Stunde auf.",
+   "kennungen": [
+    {
+     "k": "1|heftiger starkregen",
+     "level": 3,
+     "wann": 1784116950000
+    }
+   ]
+  },
+  {
+   "art": "warnung",
+   "dringend": true,
+   "titel": "⚠️ Unwetterwarnung: Heftiger Starkregen",
+   "text": "Kreis Tübingen, bis 18:00 Uhr. Es tritt heftiger Starkregen mit Niederschlagsmengen zwischen 25 l/m² und 40 l/m² pro Stunde auf.",
+   "kennungen": [
+    {
+     "k": "1|heftiger starkregen",
+     "level": 3,
+     "wann": 1784116950000
+    }
+   ]
+  }
+ ],
+ "himmelMelden": [
+  [
+   "2026-07-15T03:20:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:aufgang",
+    "tag": "wf-aufgang",
+    "titel": "Sonnenaufgang",
+    "text": "Um 05:37 geht die Sonne auf in Tübingen."
+   }
+  ],
+  [
+   "2026-07-15T03:25:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:aufgang",
+    "tag": "wf-aufgang",
+    "titel": "Sonnenaufgang",
+    "text": "Um 05:37 geht die Sonne auf in Tübingen."
+   }
+  ],
+  [
+   "2026-07-15T03:30:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:aufgang",
+    "tag": "wf-aufgang",
+    "titel": "Sonnenaufgang",
+    "text": "Um 05:37 geht die Sonne auf in Tübingen."
+   }
+  ],
+  [
+   "2026-07-15T04:05:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:mondaufgang",
+    "tag": "wf-mondaufgang",
+    "titel": "Mondaufgang",
+    "text": "Um 06:25 geht der Mond auf — Neumond, 1 % beleuchtet."
+   }
+  ],
+  [
+   "2026-07-15T04:10:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:mondaufgang",
+    "tag": "wf-mondaufgang",
+    "titel": "Mondaufgang",
+    "text": "Um 06:25 geht der Mond auf — Neumond, 1 % beleuchtet."
+   }
+  ],
+  [
+   "2026-07-15T04:15:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:mondaufgang",
+    "tag": "wf-mondaufgang",
+    "titel": "Mondaufgang",
+    "text": "Um 06:25 geht der Mond auf — Neumond, 1 % beleuchtet."
+   }
+  ],
+  [
+   "2026-07-15T04:20:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:mondaufgang",
+    "tag": "wf-mondaufgang",
+    "titel": "Mondaufgang",
+    "text": "Um 06:25 geht der Mond auf — Neumond, 1 % beleuchtet."
+   }
+  ],
+  [
+   "2026-07-15T11:10:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:hoechststand",
+    "tag": "wf-hoechststand",
+    "titel": "Sonnenhöchststand",
+    "text": "Um 13:31 steht die Sonne mit 63° am höchsten — kürzeste Schatten und stärkste UV-Strahlung des Tages."
+   }
+  ],
+  [
+   "2026-07-15T11:15:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:hoechststand",
+    "tag": "wf-hoechststand",
+    "titel": "Sonnenhöchststand",
+    "text": "Um 13:30 steht die Sonne mit 63° am höchsten — kürzeste Schatten und stärkste UV-Strahlung des Tages."
+   }
+  ],
+  [
+   "2026-07-15T11:20:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:hoechststand",
+    "tag": "wf-hoechststand",
+    "titel": "Sonnenhöchststand",
+    "text": "Um 13:31 steht die Sonne mit 63° am höchsten — kürzeste Schatten und stärkste UV-Strahlung des Tages."
+   }
+  ],
+  [
+   "2026-07-15T11:25:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:hoechststand",
+    "tag": "wf-hoechststand",
+    "titel": "Sonnenhöchststand",
+    "text": "Um 13:30 steht die Sonne mit 63° am höchsten — kürzeste Schatten und stärkste UV-Strahlung des Tages."
+   }
+  ],
+  [
+   "2026-07-15T18:15:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:abend",
+    "tag": "wf-abend",
+    "titel": "Goldene Stunde",
+    "text": "Ab 20:33 fällt das Licht flach ein, Sonnenuntergang um 21:21."
+   }
+  ],
+  [
+   "2026-07-15T18:20:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:abend",
+    "tag": "wf-abend",
+    "titel": "Goldene Stunde",
+    "text": "Ab 20:33 fällt das Licht flach ein, Sonnenuntergang um 21:21."
+   }
+  ],
+  [
+   "2026-07-15T18:25:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:abend",
+    "tag": "wf-abend",
+    "titel": "Goldene Stunde",
+    "text": "Ab 20:33 fällt das Licht flach ein, Sonnenuntergang um 21:21."
+   }
+  ],
+  [
+   "2026-07-15T19:00:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:abend",
+    "tag": "wf-abend",
+    "titel": "Sonnenuntergang",
+    "text": "Um 21:21 geht die Sonne unter."
+   }
+  ],
+  [
+   "2026-07-15T19:05:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:abend",
+    "tag": "wf-abend",
+    "titel": "Sonnenuntergang",
+    "text": "Um 21:21 geht die Sonne unter."
+   }
+  ],
+  [
+   "2026-07-15T19:10:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:abend",
+    "tag": "wf-abend",
+    "titel": "Sonnenuntergang",
+    "text": "Um 21:21 geht die Sonne unter."
+   }
+  ],
+  [
+   "2026-07-15T19:15:00.000Z",
+   {
+    "art": "himmel",
+    "merker": "2026-07-15:abend",
+    "tag": "wf-abend",
+    "titel": "Sonnenuntergang",
+    "text": "Um 21:21 geht die Sonne unter."
+   }
+  ]
+ ],
+ "entscheide": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  {
+   "art": "vorbei",
+   "titel": "Von oben kommt nichts mehr",
+   "text": "Trocken, es kommt nichts nach",
+   "merker": {
+    "art": "vorbei",
+    "wann": 1784116950000,
+    "regnete": false
+   }
+  },
+  {
+   "art": "vorbei",
+   "titel": "Von oben kommt nichts mehr",
+   "text": "Trocken, es kommt nichts nach",
+   "merker": {
+    "art": "vorbei",
+    "wann": 1784116950000,
+    "regnete": false
+   }
+  },
+  {
+   "art": "start",
+   "titel": "Gleich Regen",
+   "text": "S20–E80 · 1.2 mm · Schirm mitnehmen",
+   "merker": {
+    "art": "start",
+    "start": 1784118150000,
+    "vorlauf": 20,
+    "wann": 1784116950000,
+    "regnete": false
+   }
+  },
+  {
+   "art": "start",
+   "titel": "Gleich Regen",
+   "text": "S20–E80 · 1.2 mm · Schirm mitnehmen",
+   "merker": {
+    "art": "start",
+    "start": 1784118150000,
+    "vorlauf": 20,
+    "wann": 1784116950000,
+    "regnete": false
+   }
+  },
+  {
+   "art": "start",
+   "titel": "Gleich Regen",
+   "text": "S20–E80 · 1.2 mm · Schirm mitnehmen",
+   "merker": {
+    "art": "start",
+    "start": 1784118150000,
+    "vorlauf": 20,
+    "wann": 1784116950000,
+    "regnete": false
+   }
+  },
+  {
+   "art": "start",
+   "titel": "Gleich Regen",
+   "text": "S20–E80 · 1.2 mm · Schirm mitnehmen",
+   "merker": {
+    "art": "start",
+    "start": 1784118150000,
+    "vorlauf": 20,
+    "wann": 1784116950000,
+    "regnete": false
+   }
+  },
+  {
+   "art": "start",
+   "titel": "Gleich Regen",
+   "text": "S20–E80 · 1.2 mm · Schirm mitnehmen",
+   "merker": {
+    "art": "start",
+    "start": 1784118150000,
+    "vorlauf": 20,
+    "wann": 1784116950000,
+    "regnete": false
+   }
+  },
+  {
+   "art": "vorbei",
+   "titel": "Von oben kommt nichts mehr",
+   "text": "Trocken · ab S20 Regen",
+   "merker": {
+    "art": "vorbei",
+    "wann": 1784116950000,
+    "regnete": false
+   }
+  },
+  {
+   "art": "vorbei",
+   "titel": "Von oben kommt nichts mehr",
+   "text": "Trocken · ab S20 Regen",
+   "merker": {
+    "art": "vorbei",
+    "wann": 1784116950000,
+    "regnete": false
+   }
+  },
+  {
+   "art": "start",
+   "titel": "Gleich ein paar Tropfen",
+   "text": "S20–E80 · kaum messbar · Schirm mitnehmen",
+   "merker": {
+    "art": "start",
+    "start": 1784118150000,
+    "vorlauf": 20,
+    "wann": 1784116950000,
+    "regnete": false
+   }
+  },
+  {
+   "art": "start",
+   "titel": "Gleich ein paar Tropfen",
+   "text": "S20–E80 · kaum messbar · Schirm mitnehmen",
+   "merker": {
+    "art": "start",
+    "start": 1784118150000,
+    "vorlauf": 20,
+    "wann": 1784116950000,
+    "regnete": false
+   }
+  },
+  {
+   "art": "start",
+   "titel": "Gleich ein paar Tropfen",
+   "text": "S20–E80 · kaum messbar · Schirm mitnehmen",
+   "merker": {
+    "art": "start",
+    "start": 1784118150000,
+    "vorlauf": 20,
+    "wann": 1784116950000,
+    "regnete": false
+   }
+  },
+  {
+   "art": "start",
+   "titel": "Gleich ein paar Tropfen",
+   "text": "S20–E80 · kaum messbar · Schirm mitnehmen",
+   "merker": {
+    "art": "start",
+    "start": 1784118150000,
+    "vorlauf": 20,
+    "wann": 1784116950000,
+    "regnete": false
+   }
+  },
+  {
+   "art": "start",
+   "titel": "Gleich ein paar Tropfen",
+   "text": "S20–E80 · kaum messbar · Schirm mitnehmen",
+   "merker": {
+    "art": "start",
+    "start": 1784118150000,
+    "vorlauf": 20,
+    "wann": 1784116950000,
+    "regnete": false
+   }
+  },
+  {
+   "art": "vorbei",
+   "titel": "Von oben kommt nichts mehr",
+   "text": "Trocken · ab S20 ein paar Tropfen",
+   "merker": {
+    "art": "vorbei",
+    "wann": 1784116950000,
+    "regnete": false
+   }
+  },
+  {
+   "art": "vorbei",
+   "titel": "Von oben kommt nichts mehr",
+   "text": "Trocken · ab S20 ein paar Tropfen",
+   "merker": {
+    "art": "vorbei",
+    "wann": 1784116950000,
+    "regnete": false
+   }
+  },
+  {
+   "art": "ende",
+   "titel": "Regen bis etwa E40",
+   "text": "Noch 40 Min.",
+   "merker": {
+    "art": "ende",
+    "ende": 1784119350000,
+    "wann": 1784116950000,
+    "regnete": true,
+    "leicht": false
+   }
+  },
+  {
+   "art": "ende",
+   "titel": "Regen bis etwa E40",
+   "text": "Noch 40 Min.",
+   "merker": {
+    "art": "ende",
+    "ende": 1784119350000,
+    "wann": 1784116950000,
+    "regnete": true,
+    "leicht": false
+   }
+  },
+  {
+   "art": "ende",
+   "titel": "Regen bis etwa E40",
+   "text": "Noch 40 Min.",
+   "merker": {
+    "art": "ende",
+    "ende": 1784119350000,
+    "wann": 1784116950000,
+    "regnete": true,
+    "leicht": false
+   }
+  },
+  null,
+  {
+   "art": "ende",
+   "titel": "Regen bis etwa E40",
+   "text": "Noch 40 Min.",
+   "merker": {
+    "art": "ende",
+    "ende": 1784119350000,
+    "wann": 1784116950000,
+    "regnete": true,
+    "leicht": false
+   }
+  },
+  {
+   "art": "ende",
+   "titel": "Regen bis etwa E40",
+   "text": "Noch 40 Min.",
+   "merker": {
+    "art": "ende",
+    "ende": 1784119350000,
+    "wann": 1784116950000,
+    "regnete": true,
+    "leicht": false
+   }
+  },
+  {
+   "art": "ende",
+   "titel": "Regen bis etwa E40",
+   "text": "Noch 40 Min.",
+   "merker": {
+    "art": "ende",
+    "ende": 1784119350000,
+    "wann": 1784116950000,
+    "regnete": true,
+    "leicht": false
+   }
+  },
+  {
+   "art": "ende",
+   "titel": "Es regnet",
+   "text": "Hält mindestens die nächste halbe Stunde an · Schirm mitnehmen",
+   "merker": {
+    "art": "haelt",
+    "ende": 1784119350000,
+    "wann": 1784116950000,
+    "regnete": true,
+    "leicht": false
+   }
+  },
+  {
+   "art": "ende",
+   "titel": "Es regnet",
+   "text": "Hält mindestens die nächste halbe Stunde an · Schirm mitnehmen",
+   "merker": {
+    "art": "haelt",
+    "ende": 1784119350000,
+    "wann": 1784116950000,
+    "regnete": true,
+    "leicht": false
+   }
+  },
+  {
+   "art": "ende",
+   "titel": "Es regnet",
+   "text": "Hält mindestens die nächste halbe Stunde an · Schirm mitnehmen",
+   "merker": {
+    "art": "haelt",
+    "ende": 1784119350000,
+    "wann": 1784116950000,
+    "regnete": true,
+    "leicht": false
+   }
+  },
+  {
+   "art": "ende",
+   "titel": "Es regnet",
+   "text": "Hält mindestens die nächste halbe Stunde an · Schirm mitnehmen",
+   "merker": {
+    "art": "haelt",
+    "ende": 1784119350000,
+    "wann": 1784116950000,
+    "regnete": true,
+    "leicht": false
+   }
+  },
+  {
+   "art": "ende",
+   "titel": "Es regnet",
+   "text": "Hält mindestens die nächste halbe Stunde an · Schirm mitnehmen",
+   "merker": {
+    "art": "haelt",
+    "ende": 1784119350000,
+    "wann": 1784116950000,
+    "regnete": true,
+    "leicht": false
+   }
+  },
+  {
+   "art": "ende",
+   "titel": "Es regnet",
+   "text": "Hält mindestens die nächste halbe Stunde an · Schirm mitnehmen",
+   "merker": {
+    "art": "haelt",
+    "ende": 1784119350000,
+    "wann": 1784116950000,
+    "regnete": true,
+    "leicht": false
+   }
+  },
+  {
+   "art": "ende",
+   "titel": "Es regnet",
+   "text": "Hält mindestens die nächste halbe Stunde an · Schirm mitnehmen",
+   "merker": {
+    "art": "haelt",
+    "ende": 1784119350000,
+    "wann": 1784116950000,
+    "regnete": true,
+    "leicht": false
+   }
+  },
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "regenLage": [
+  {
+   "laeuft": null,
+   "naechste": {
+    "start": 1784118600000,
+    "ende": 1784125800000,
+    "startUhr": "14:30",
+    "endeUhr": "16:30",
+    "summe": 1.7000000000000002,
+    "spitze": 0.3,
+    "staerke": "leichter Regen",
+    "rat": "kleiner Schirm genügt",
+    "leicht": false
+   },
+   "risiko": 70
+  },
+  {
+   "laeuft": null,
+   "naechste": null,
+   "risiko": 5
+  },
+  {
+   "laeuft": null,
+   "naechste": null,
+   "risiko": 0
+  },
+  {
+   "laeuft": null,
+   "naechste": null,
+   "risiko": 0
+  }
+ ],
+ "radarLage": [
+  {
+   "laeuft": {
+    "start": 1784116800000,
+    "ende": 1784119200000,
+    "startUhr": "14:00",
+    "endeUhr": "14:40",
+    "summe": 0.48000000000000004,
+    "spitze": 0.18000000000000002,
+    "staerke": "leichter Regen",
+    "rat": "kleiner Schirm genügt",
+    "leicht": false,
+    "offen": true
+   },
+   "naechste": null,
+   "quelle": "radar"
+  },
+  {
+   "laeuft": null,
+   "naechste": null,
+   "quelle": "radar"
+  },
+  {
+   "laeuft": null,
+   "naechste": null,
+   "quelle": "radar"
+  }
+ ],
+ "radarLageNetz": 60,
+ "radarVorposten": [
+  {
+   "nun": 0,
+   "gleich": 0.72
+  },
+  {
+   "nun": 0,
+   "gleich": 0
+  },
+  {
+   "nun": 0,
+   "gleich": null
+  },
+  {
+   "nun": 0,
+   "gleich": 0
+  }
+ ]
+}
