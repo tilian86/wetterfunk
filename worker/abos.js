@@ -2,7 +2,6 @@
    Schlüssel je Abo und die Prüfung, ob eine Adresse ein echter
    Push-Dienst ist. Aus worker.js hierher verschoben. */
 
-
 /* ── Verzeichnis der Abos ─────────────────────────────────
    Die Regenwache lief alle fünf Minuten und listete jedes Mal alle Abos
    auf — zweimal sogar, einmal für die Wache und einmal fürs Vorwärmen.
