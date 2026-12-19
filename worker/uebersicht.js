@@ -12,7 +12,7 @@
    Die Notiz je Gerät setzt der Betreiber, nicht das Gerät. Ein Namensfeld
    in der App wäre der Anfang davon, dass sich Leute verfolgt fühlen. */
 
-import { aboEintraege } from './worker.js';
+import { aboEintraege } from './abos.js';
 
 /* Welcher Dienst die Meldung zustellt, verrät grob die Art des Geräts —
    aber weniger, als man denkt: Chrome meldet über Google, auch auf einem
