@@ -37,7 +37,17 @@ python3 sonne_eichung.py --stuttgart    # Fehler der Sonnenstunden, roh und geei
 python3 trocken_klassen.py              # trockene Tage je Sonnenanteil
 python3 regen_phasen.py                 # Regen-Rat und Regenphasen gegen den Regenmesser
 python3 ortskorrektur_hoehe.py          # Ortskorrektur aus fremder Station: hilft sie? (--paare: jedes Paar)
+python3 niesel_risiko.py                # „0,0 mm, aber Regenrisiko": wie oft ist es draußen doch nass?
 ```
+
+`niesel_risiko.py` (21.12.2026) prüft Stunden, für die weniger als 0,2 mm
+gerechnet sind, gegen das gemeldete Wetter von 27 Stationen (nicht gegen den
+Regenmesser — Niesel fängt der kaum). Ergebnis: Jeder sechste Tag, den die App
+durchweg „trocken" zeigt, ist doch nass. Mit einem Hinweis ab 15 % Regenrisiko
+sind Tage mit Hinweis zu 29 % nass, Tage ohne nur zu 11 %; höhere Schwellen
+treffen nicht öfter, verpassen aber mehr. Das feinere Risiko von ICON-D2 hilft
+nicht zusätzlich. Daher `NIESEL_AB = 15` im Regen-Satz der App („wohl trocken —
+etwas Niesel ist möglich").
 
 `ortskorrektur_hoehe.py` (15.12.2026) nimmt jede Temperatur-Station im Umkreis
 einmal als „Ort" und lernt die Korrektur aus einer anderen. Ergebnis: Eine

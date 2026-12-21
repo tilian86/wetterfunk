@@ -1017,17 +1017,56 @@ function renderVerdict() {
      Wahrscheinlichkeit allein ist kein Regen: Die Prozentzahl sagt, wie
      viele Rechnungen dort überhaupt etwas sehen — über die Menge sagt sie
      nichts. Beides in einen Satz zu packen ergab den Widerspruch „Regen
-     nicht ausgeschlossen (65 %), gerechnet wird aber mit nichts". */
+     nicht ausgeschlossen (65 %), gerechnet wird aber mit nichts".
+
+     Ganz verschweigen darf man das Risiko aber auch nicht. Am 21.12.2026
+     regnete es über Tübingen eine Stunde lang flächig leicht; gerechnet
+     waren 0,0 mm bei höchstens 15 % Risiko, und hier stand „Die nächsten
+     24 Stunden bleiben trocken". Erst ab 60 % gab es überhaupt einen
+     Nebensatz — und der versprach „nass wird man davon nicht".
+
+     Nachgemessen (werkzeug/messung/niesel_risiko.py, 92 Tage, 27 Stationen
+     um Tübingen, Wahrheit = gemeldetes Wetter statt Regenmesser): In Stunden
+     unter 0,2 mm war es bei Risiko unter 10 % in 3 % der Fälle draußen
+     nass, bei 10–20 % in 10 %, ab 30 % in 16 bis 22 %. Auf den Tag gesehen
+     war jeder sechste Tag, den die App durchweg „trocken" zeigte, doch nass.
+     Mit einem Hinweis ab 15 % trennt sich das: Tage mit Hinweis (ein
+     Drittel) sind zu 29 % nass, Tage ohne nur zu 11 %; gut die Hälfte der
+     Überraschungen ist damit angekündigt. Höhere Schwellen treffen nicht
+     öfter (immer rund 30 %), sie verpassen nur mehr. 15 % ist zugleich die
+     Grenze, ab der die Stundenleiste die Prozentzahl zeigt.
+
+     Das feinere Risiko von ICON-D2 (am 21.12.: 65 %) bringt nichts dazu —
+     je Hinweis gleich viele Treffer wie die Standardzahl, also keine
+     zusätzliche Abfrage. Weil sieben von zehn Hinweisen trocken ausgehen,
+     bleibt der Satz bescheiden: „wohl trocken", nicht „Regen". */
+  const NIESEL_AB = 15;
   const h = data.hourly;
   const i0 = nowIndex(h.time);
-  let vielleicht = null;      // erste Stunde mit Risiko, aber ohne Menge
+  const niesel = [];          // Stunden mit Risiko, aber ohne gerechnete Menge
+
+  /* Das erste zusammenhängende Fenster daraus, als Satzanfang. Die laufende
+     Stunde ist keine Vorschau: „gegen 08:00" stand um 08:24 schon in der
+     Vergangenheit — dann gehört keine Anfangszeit in den Satz. */
+  const nieselFenster = () => {
+    if (!niesel.length) return null;
+    let n = 1;
+    while (n < niesel.length && niesel[n].t - niesel[n - 1].t <= 2 * 3600e3) n++;
+    const teil = niesel.slice(0, n);
+    const von = teil[0].t, bis = teil[n - 1].t + 3600e3;
+    return {
+      prob: Math.max(...teil.map(x => x.prob)),
+      wann: von <= now ? (n === 1 ? 'in dieser Stunde' : `bis etwa ${hhmm(bis)}`)
+                       : (n === 1 ? `gegen ${hhmm(von)}` : `zwischen ${hhmm(von)} und ${hhmm(bis)}`)
+    };
+  };
 
   for (let i = i0; i < Math.min(i0 + 24, h.time.length); i++) {
     const prob = h.precipitation_probability[i] ?? 0;
     const mm = h.precipitation[i] ?? 0;
 
     if (mm < 0.2) {
-      if (prob >= 60 && !vielleicht) vielleicht = { t: new Date(h.time[i]).getTime(), prob };
+      if (prob >= NIESEL_AB) niesel.push({ t: new Date(h.time[i]).getTime(), prob });
       continue;
     }
 
@@ -1042,21 +1081,21 @@ function renderVerdict() {
       summe += v; spitze = Math.max(spitze, v);
     }
     const was = regenSatzteil(spitze, summe);
+    // Nieselt es womöglich schon vorher, wäre „bleibt 10 Std. trocken" zu viel versprochen
+    const f = hrs > 1 ? nieselFenster() : null;
     el.innerHTML = hrs <= 1
       ? `<b>Trocken bis etwa ${hhmm(t)}</b>, dann ${was}. <i>${prob} % Wahrscheinlichkeit.</i>`
-      : `<b>Bleibt ${hrs} Std. trocken.</b> Ab ca. ${hhmm(t)} ${was}. <i>${prob} %.</i>`;
+      : `<b>Bleibt ${hrs} Std. ${f ? 'weitgehend ' : ''}trocken.</b> Ab ca. ${hhmm(t)} ${was}. <i>${prob} %.</i>${
+          f ? ` Schon ${f.wann} kann es leicht nieseln (${f.prob} %).` : ''}`;
     el.dataset.tone = 'later';
     return;
   }
 
-  if (vielleicht) {
-    /* Die laufende Stunde ist keine Vorschau: „gegen 08:00" stand um 08:24
-       schon in der Vergangenheit. Dann gehört keine Uhrzeit in den Satz. */
-    const laeuft = vielleicht.t <= now;
-    el.innerHTML = `<b>Bleibt trocken — kein Schirm nötig.</b>
-      ${laeuft ? 'In dieser Stunde' : `Gegen ${hhmm(vielleicht.t)}`} können einzelne
-      Tropfen fallen, nass wird man davon nicht. <i>Die ${vielleicht.prob} % sagen
-      nur, wie viele Rechnungen dort überhaupt etwas sehen — nicht wie viel.</i>`;
+  const f = nieselFenster();
+  if (f) {
+    el.innerHTML = `<b>Wohl trocken — etwas Niesel ist möglich.</b>
+      ${f.wann.charAt(0).toUpperCase()}${f.wann.slice(1)} kann es leicht nieseln oder
+      kurz regnen (Regenrisiko ${f.prob} %). <i>Viel wird es nicht, eine Kapuze reicht.</i>`;
     el.dataset.tone = 'dry';
     return;
   }
