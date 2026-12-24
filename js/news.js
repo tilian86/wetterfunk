@@ -50,8 +50,8 @@ const store = {
 };
 const proxyUrl = () => (store.get('wf.proxy', '') || DEFAULT_PROXY).replace(/\/+$/, '');
 const model = () => {
-  const m = store.get('wf.model', 'claude-opus-5-5');
-  return ['claude-opus-5', 'claude-opus-4-8'].includes(m) ? 'claude-opus-5-5' : m;
+  const m = store.get('wf.model', 'claude-opus-5-6');
+  return m.startsWith('claude-opus-') ? 'claude-opus-5-6' : m;   // ältere Opus-Kennung → neuestes
 };
 const count = () => store.get(LS.count, 3);
 

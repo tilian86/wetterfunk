@@ -1241,7 +1241,7 @@
   "antwort": "{\"text\":\"Bericht aus der Testbrücke\"}",
   "netz": [
    "GET https://bruecke.test/ping",
-   "POST https://bruecke.test/generate {\"model\":\"claude-opus-5-5\",\"system\":\"Sei kurz.\",\"user\":\"Wetter?\",\"effort\":\"medium\"}"
+   "POST https://bruecke.test/generate {\"model\":\"claude-opus-5-6\",\"system\":\"Sei kurz.\",\"user\":\"Wetter?\",\"effort\":\"medium\"}"
   ],
   "kv": {},
   "r2": {}
@@ -1287,7 +1287,7 @@
   "antwort": "{\"error\":\"leer\"}",
   "netz": [
    "GET https://bruecke.test/ping",
-   "POST https://bruecke.test/generate {\"model\":\"claude-opus-5-5\",\"system\":\"s\",\"user\":\"u\",\"effort\":\"low\"}"
+   "POST https://bruecke.test/generate {\"model\":\"claude-opus-5-6\",\"system\":\"s\",\"user\":\"u\",\"effort\":\"low\"}"
   ],
   "kv": {},
   "r2": {}

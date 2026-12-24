@@ -44,7 +44,7 @@ export async function handleAiApi(request, env, ctx, url, origin) {
         method: 'POST',
         headers,
         body: JSON.stringify({
-          model: req.model || 'claude-opus-5-5',
+          model: req.model || 'claude-opus-5-6',
           system: req.system,
           user: req.user,
           effort: req.effort || 'low'

@@ -7,9 +7,9 @@ const Briefing = (() => {
 'use strict';
 
 const MODELS = [
-  { id: 'claude-opus-5-5',  name: 'Opus 5.5',  note: 'am gründlichsten' },
-  { id: 'claude-sonnet-5-5', name: 'Sonnet 5.5', note: 'schneller' },
-  { id: 'claude-haiku-4-5', name: 'Haiku 4.5', note: 'am schnellsten' }
+  { id: 'claude-opus-5-6',  name: 'Opus 5.6',  note: 'am gründlichsten' },
+  { id: 'claude-sonnet-5-6', name: 'Sonnet 5.6', note: 'schneller' },
+  { id: 'claude-haiku-5-5', name: 'Haiku 5.5', note: 'am schnellsten' }
 ];
 
 const PARTS = [
@@ -84,12 +84,11 @@ const store = {
 
 const selectedParts = () => store.get(LS.parts, PARTS.filter(p => p.on).map(p => p.id));
 const selectedLength = () => store.get(LS.len, 'mittel');
-// Gespeicherte ältere Opus-Kennungen laufen aufs neueste Opus (Florian will nie alte Versionen)
-const ALTE_OPUS = ['claude-opus-5', 'claude-opus-4-8'];
+// Gespeicherte ältere Kennungen laufen aufs neueste Modell derselben Familie (Florian will nie alte Versionen)
 const selectedModel = () => {
   const m = store.get(LS.model, MODELS[0].id);
-  if (m === 'claude-sonnet-5') return 'claude-sonnet-5-5';   // altes Sonnet → neuestes
-  return ALTE_OPUS.includes(m) ? MODELS[0].id : m;
+  const familie = /^claude-[a-z]+-/.exec(m)?.[0];
+  return (MODELS.find(x => familie && x.id.startsWith(familie)) || MODELS[0]).id;
 };
 const hhmm = (d) => new Date(d).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 const wd = (d) => new Date(d).toLocaleDateString('de-DE', { weekday: 'long' });
@@ -591,13 +590,13 @@ function setBusy(on) {
   $('#bfGoLabel').textContent = on ? 'Wird geschrieben…' : 'Bericht erstellen';
 }
 
-const PRICES = { 'claude-opus-5-5': [4, 20], 'claude-opus-5': [5, 25], 'claude-sonnet-5-5': [3, 15], 'claude-sonnet-5': [3, 15], 'claude-haiku-4-5': [1, 5] };
+const PRICES = { 'claude-opus-5-6': [4, 20], 'claude-sonnet-5-6': [2, 10], 'claude-haiku-5-5': [0.1, 0.5] };
 
 /** Fußzeile unter dem Text: welcher Weg, welches Modell, ggf. was es gekostet hat. */
 function viaLabel(model, out) {
   const mName = (MODELS.find(m => m.id === model) || {}).name || model;
   if (out?.via !== 'api') return `${mName} <i>über Max-Abo · keine Zusatzkosten</i>`;
-  const [pin, pout] = PRICES[model] || PRICES['claude-opus-5-5'];
+  const [pin, pout] = PRICES[model] || PRICES['claude-opus-5-6'];
   const u = out.usage || {};
   const cost = ((u.input_tokens ?? 0) / 1e6) * pin + ((u.output_tokens ?? 0) / 1e6) * pout;
   return `${mName} <i>über API · ${(cost * 100).toFixed(1)} Cent</i>`;
@@ -813,7 +812,7 @@ async function checkBridge() {
     const res = await fetch(`${proxyUrl()}/ai`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ model: 'claude-haiku-4-5', system: 'Antworte mit genau einem Wort.', user: 'Sag OK.' })
+      body: JSON.stringify({ model: 'claude-haiku-5-5', system: 'Antworte mit genau einem Wort.', user: 'Sag OK.' })
     });
     const d = await res.json().catch(() => ({}));
     if (res.ok && d.text) {
