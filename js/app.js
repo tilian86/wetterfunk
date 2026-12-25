@@ -174,8 +174,21 @@ const wolkenFuer = (zeitISO, ersatz) => wolkenMittel?.get(zeitISO) ?? ersatz;
 
    23 Prozent weniger Fehler, und der Sieger stand an 28 von 30 Tagen
    fest — das ist kein Münzwurf mehr wie beim verworfenen Modellwechsel.
-   Der Regen bleibt beim feinen Modell; für Schauer zählt das Gitter. */
+   Der Regen bleibt beim feinen Modell; für Schauer zählt das Gitter.
+
+   Seit dem 25.12.2026 zählt das feine Modell der Datenquelle zur Hälfte mit.
+   Nachgemessen an zehn Stationen um Tübingen, zwölf Monate, 82.000 Stunden
+   (werkzeug/messung/temperatur_mischung.py), mittlerer Fehler:
+
+     feines Modell allein  1,29 °C
+     Mittelweg allein      1,30 °C          mit Ortskorrektur  1,14 °C
+     beide zur Hälfte      1,25 °C                             1,11 °C
+
+   Kein großer Sprung, aber in jedem der Monate besser, auch drei Tage im
+   Voraus (1,32 → 1,29). In acht Städten von Hamburg bis Freiburg bleibt es
+   im Schnitt gleich (0,94): im Süden besser, im Norden eine Spur schlechter. */
 let tempMittel = null;            // Zeitstempel → Grad
+const mitFeinem = (mittelweg, fein) => (fein == null ? mittelweg : (mittelweg + fein) / 2);
 
 function baueTempKonsens() {
   tempMittel = null;
@@ -190,12 +203,12 @@ function baueTempKonsens() {
     if (w.length < 3) continue;
     karte.set(H.time[i], w.length % 2
       ? w[(w.length - 1) / 2]
-      : +((w[w.length / 2 - 1] + w[w.length / 2]) / 2).toFixed(1));
+      : (w[w.length / 2 - 1] + w[w.length / 2]) / 2);
   }
   if (karte.size) tempMittel = karte;
 }
 
-/** Temperaturen der Datenquelle durch den Mittelweg ersetzen. Läuft VOR der
+/** Temperaturen der Datenquelle mit dem Mittelweg mischen. Läuft VOR der
     Ortskorrektur — die lernt inzwischen auf derselben Grundlage. */
 function wendeTempMittelAn(fc) {
   if (!tempMittel || !fc?.hourly?.time) return fc;
@@ -207,9 +220,10 @@ function wendeTempMittelAn(fc) {
   h.time.forEach((t, k) => {
     const med = tempMittel.get(t);
     if (med == null || h.temperature_2m?.[k] == null) return;
-    const delta = med - h.temperature_2m[k];
+    const neu = +mitFeinem(med, h.temperature_2m[k]).toFixed(1);
+    const delta = neu - h.temperature_2m[k];
     letzterDelta = delta;
-    h.temperature_2m[k] = med;
+    h.temperature_2m[k] = neu;
     /* Die gefühlte Temperatur liegt nur je Quelle vor, nicht je Modell —
        sie wandert um denselben Betrag mit, ihr Abstand zur Lufttemperatur
        (Wind, Feuchte) bleibt damit erhalten. */
@@ -220,7 +234,8 @@ function wendeTempMittelAn(fc) {
 
   if (fc.current?.temperature_2m != null) {
     const jetzt = nowIndex(h.time);
-    const med = tempMittel.get(h.time[jetzt]);
+    // Der Stundenwert ist hier schon gemischt — die große Zahl zeigt denselben
+    const med = tempMittel.has(h.time[jetzt]) ? h.temperature_2m[jetzt] : null;
     const delta = med != null ? med - fc.current.temperature_2m : letzterDelta;
     if (med != null) {
       fc.current.temperature_2m = med;
@@ -292,7 +307,7 @@ function himmelCode(i) {
 
 /** Auswählbare Datenquellen für Stunden- und Tageswerte. */
 const SOURCES = [
-  { id: 'best_match', name: 'Bestes Verfahren', desc: 'Automatisch, je Frage das Passende: Regen aus dem feinsten Gitter (in Deutschland DWD ICON-D2, 2 km — ein Schauer ist drei Kilometer groß, den sieht nur ein feines Netz). Temperatur und Himmel aus dem Mittelweg von sechs Modellen, dazu die Ortskorrektur — nachgemessen trifft das deutlich besser als jedes einzelne Modell.', best: true },
+  { id: 'best_match', name: 'Bestes Verfahren', desc: 'Automatisch, je Frage das Passende: Regen aus dem feinsten Gitter (in Deutschland DWD ICON-D2, 2 km — ein Schauer ist drei Kilometer groß, den sieht nur ein feines Netz). Der Himmel aus dem Mittelweg von sechs Modellen; bei der Temperatur zählt das feine Modell zur Hälfte mit, dazu kommt, wo ein Thermometer am Ort steht, die Ortskorrektur — nachgemessen trifft das besser als jedes einzelne Modell.', best: true },
   { id: 'icon_seamless', name: 'DWD ICON', desc: 'Deutscher Wetterdienst, nahtlos: D2 (2 km) → EU (7 km) → global (11 km). Das amtliche deutsche Modell.' },
   { id: 'ecmwf_ifs025', name: 'ECMWF IFS', desc: 'Europäisches Zentrum, 25 km. Gilt weltweit als das treffsicherste Globalmodell auf mehrere Tage.' },
   { id: 'gfs_seamless', name: 'GFS', desc: 'US-Wetterdienst NOAA, 13 km. Reicht am weitesten, streut auf kurze Sicht stärker.' },
@@ -477,7 +492,7 @@ function loadForecast(lat, lon) {
     daily: [
       'weather_code', 'temperature_2m_max', 'temperature_2m_min', 'sunrise', 'sunset',
       'uv_index_max', 'precipitation_sum', 'precipitation_probability_max',
-      'wind_speed_10m_max', 'wind_gusts_10m_max', 'sunshine_duration'
+      'wind_speed_10m_max', 'wind_gusts_10m_max', 'sunshine_duration', 'daylight_duration'
     ].join(',')
   });
   return fetchCached(`${FORECAST}?${p}`);
@@ -765,11 +780,15 @@ function renderDayProgress() {
   /* Der Trend muss zu dem passen, was gerade dasteht: Wird der Tag kürzer,
      wird die Nacht im selben Maß länger. Vorher stand nachts die Änderung
      der Tageslänge — mit falschem Vorzeichen. */
-  const tagesLaenge = (i) => (new Date(d.sunset[i]) - new Date(d.sunrise[i])) / 60000;
-  const tagDiff = d.sunrise[1] ? Math.round(tagesLaenge(1) - tagesLaenge(0)) : 0;
-  const diff = phase === 'Tag' ? tagDiff : -tagDiff;
-  const trend = Math.abs(diff) < 1 ? ''
-    : ` · morgen ${diff > 0 ? `${diff} Min. länger` : `${-diff} Min. kürzer`}`;
+  /* Gerechnet wird in Sekunden. Auf- und Untergang kommen auf ganze Minuten
+     gerundet: Am 25.12.2026 stand hier „morgen 1 Min. kürzer", dabei wurde der
+     Tag schon wieder 22 Sekunden länger. */
+  const tagesLaenge = (i) => d.daylight_duration?.[i]
+    ?? (new Date(d.sunset[i]) - new Date(d.sunrise[i])) / 1000;
+  const tagDiff = d.sunrise[1] ? tagesLaenge(1) - tagesLaenge(0) : 0;
+  const diff = Math.round(phase === 'Tag' ? tagDiff : -tagDiff);
+  const spanne = Math.abs(diff) < 60 ? `${Math.abs(diff)} Sek.` : `${Math.round(Math.abs(diff) / 60)} Min.`;
+  const trend = Math.abs(diff) < 1 ? '' : ` · morgen ${spanne} ${diff > 0 ? 'länger' : 'kürzer'}`;
 
   el.dataset.phase = phase === 'Tag' ? 'tag' : 'nacht';
   // Antippen springt zu Sonne & Licht — dort stehen die Zeiten im Detail
@@ -792,7 +811,7 @@ function renderDayProgress() {
     </span>
     <span class="dp-bar"><i style="width:${(anteil * 100).toFixed(1)}%"></i></span>
     <span class="dp-ends"><span>${hhmm(seit)}</span>
-      <span class="dp-len">${phase === 'Tag' ? 'Sonnenaufgang bis -untergang'
+      <span class="dp-len">${phase === 'Tag' ? 'Aufgang bis Untergang'
         : 'Untergang bis Aufgang'}${trend}</span>
       <span>${hhmm(bis)}</span></span>`;
 }
@@ -1732,7 +1751,7 @@ function renderSource() {
   if (!el) return;
   const q = sourceOf(sourceId());
   const basis = q.id === 'best_match'
-    ? `Quelle: <b>bestes Verfahren</b> — Regen: ICON-D2 · Temperatur & Himmel: Mittelweg aus 6 Modellen`
+    ? `Quelle: <b>bestes Verfahren</b> — Regen: ICON-D2 · Temperatur: Mittelweg aus 6 Modellen + feines Modell · Himmel: Mittelweg`
     : `Quelle: <b>${q.name}</b>`;
 
   /* Die Ortskorrektur stand früher als eigene Kastenzeile darüber. Sie sagt
@@ -2539,8 +2558,9 @@ async function ladeVersatz(lat, lon) {
      Stunden alter, noch auf ICON gelernter Versatz würde sonst auf die
      neue Grundlage angewandt. */
   /* versatz4 seit dem 15.12.2026: Der alte Vorrat stammt für Tübingen aus
-     Hechingen und soll nicht noch bis zu zwei Wochen weitergelten. */
-  const key = `wf.versatz4:${lat.toFixed(2)},${lon.toFixed(2)}`;
+     Hechingen und soll nicht noch bis zu zwei Wochen weitergelten.
+     versatz5 seit dem 25.12.2026: Das feine Modell zählt jetzt zur Hälfte mit. */
+  const key = `wf.versatz5:${lat.toFixed(2)},${lon.toFixed(2)}`;
   let alt = null;
   try { alt = store.get(key, null); } catch {}
   const alter = alt?.stand ? Date.now() - alt.stand : Infinity;
@@ -2600,12 +2620,12 @@ async function versatzBerechnen(lat, lon, key) {
   {
     const [vh, ms] = await Promise.all([
       /* Auf derselben Grundlage lernen, auf der die App anzeigt: dem
-         Mittelweg aus sechs Modellen. Ein auf ICON gelernter Versatz passte
-         nicht mehr, seit die Temperatur aus dem Mittelweg kommt. */
+         Mittelweg aus sechs Modellen, zur Hälfte mit dem feinen Modell der
+         Datenquelle gemischt (siehe mitFeinem). */
       jsonMitFrist('https://previous-runs-api.open-meteo.com/v1/forecast?' + new URLSearchParams({
         latitude: String(lat), longitude: String(lon), timezone: 'auto',
         hourly: 'temperature_2m_previous_day1',
-        models: MODELS.map(m => m.id).join(','),
+        models: [...MODELS.map(m => m.id), 'best_match'].join(','),
         past_days: String(VERSATZ_TAGE), forecast_days: '1'
       })),
       jsonMitFrist(`${BRIGHTSKY}/weather?lat=${lat}&lon=${lon}&date=${iso(von)}&last_date=${iso(bis)}`
@@ -2620,10 +2640,12 @@ async function versatzBerechnen(lat, lon, key) {
 
     const felder = MODELS.map(m => vh.hourly[`temperature_2m_previous_day1_${m.id}`])
       .filter(Array.isArray);
+    const fein = vh.hourly.temperature_2m_previous_day1_best_match || [];
     const mittel = (k) => {
       const w = felder.map(f => f[k]).filter(v => v != null).sort((a, b) => a - b);
       if (w.length < 3) return null;
-      return w.length % 2 ? w[(w.length - 1) / 2] : (w[w.length / 2 - 1] + w[w.length / 2]) / 2;
+      return mitFeinem(w.length % 2 ? w[(w.length - 1) / 2]
+        : (w[w.length / 2 - 1] + w[w.length / 2]) / 2, fein[k]);
     };
     const fehler = Array.from({ length: 6 }, () => []);
     vh.hourly.time.forEach((t, k) => {
@@ -4287,7 +4309,7 @@ const EXPLAIN = {
         + 'Korrigiert wird nur, wenn ein Thermometer des Wetterdienstes wirklich am Ort '
         + 'steht: höchstens 8 km entfernt und höchstens 60 m höher oder tiefer. Sonst würde '
         + 'die App nur den Höhenunterschied zur Station lernen — nachgemessen macht das die '
-        + 'Vorhersage schlechter. Dann gilt der reine Mittelweg der sechs Modelle.\n\n'
+        + 'Vorhersage schlechter. Dann gilt die Vorhersage der Modelle unverändert.\n\n'
         + 'Die Korrektur gilt nur für die Temperatur. Regen, Wind und Bewölkung bleiben, '
         + 'wie das Modell sie rechnet. Außerhalb Deutschlands wird nicht korrigiert.' },
   messung: { titel: 'Gerechnet oder gemessen?',

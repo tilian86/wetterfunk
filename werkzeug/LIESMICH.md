@@ -38,7 +38,16 @@ python3 trocken_klassen.py              # trockene Tage je Sonnenanteil
 python3 regen_phasen.py                 # Regen-Rat und Regenphasen gegen den Regenmesser
 python3 ortskorrektur_hoehe.py          # Ortskorrektur aus fremder Station: hilft sie? (--paare: jedes Paar)
 python3 niesel_risiko.py                # „0,0 mm, aber Regenrisiko": wie oft ist es draußen doch nass?
+python3 temperatur_mischung.py --jahr   # Temperatur: Mittelweg, feines Modell oder beide? (--tage3: drei Tage voraus)
 ```
+
+`temperatur_mischung.py` (25.12.2026) prüft die Temperatur-Verfahren an zehn
+Stationen bis 45 km um Tübingen, jede an ihrem eigenen Ort. Zwölf Monate, 82.000
+Stunden, mittlerer Fehler einen Tag voraus: feines Modell 1,29 °C, Mittelweg aus
+sechs Modellen 1,30 °C, beide zur Hälfte 1,25 °C — in jedem Monat besser als der
+Mittelweg allein, auch drei Tage voraus und mit Ortskorrektur (1,14 → 1,11 °C).
+In acht Städten von Hamburg bis Freiburg (92 Tage) unentschieden: 0,94 °C.
+Daher `mitFeinem()` in `js/app.js` und `tempAppBei()` in `worker/pruefung.js`.
 
 `niesel_risiko.py` (21.12.2026) prüft Stunden, für die weniger als 0,2 mm
 gerechnet sind, gegen das gemeldete Wetter von 27 Stationen (nicht gegen den

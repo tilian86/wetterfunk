@@ -104,7 +104,7 @@ export async function pruefeOrt(lat, lon, tag) {
           latitude: String(lat), longitude: String(lon), timezone: 'Europe/Berlin',
           hourly: 'temperature_2m_previous_day1,precipitation_previous_day1,'
                   + 'cloud_cover_previous_day1,sunshine_duration_previous_day1',
-          models: MODELLE.join(','), past_days: String(zurueck), forecast_days: '1'
+          models: [...MODELLE, 'best_match'].join(','), past_days: String(zurueck), forecast_days: '1'
         }), 25000),
     messung(lat, lon, tag),
     holJson('https://archive-api.open-meteo.com/v1/archive?'
@@ -122,6 +122,14 @@ export async function pruefeOrt(lat, lon, tag) {
       .sort((a, b) => a - b);
     if (w.length < 3) return null;
     return w.length % 2 ? w[(w.length - 1) / 2] : (w[w.length / 2 - 1] + w[w.length / 2]) / 2;
+  };
+
+  /* Was die App seit dem 25.12.2026 zeigt: Mittelweg und feines Modell der
+     Datenquelle zu gleichen Teilen (mitFeinem in js/app.js). Der reine
+     Mittelweg wird weiter mitgeführt, damit der Vergleich bleibt. */
+  const tempAppBei = (i) => {
+    const mittel = tempMittelBei(i), fein = feld('temperature_2m', 'best_match')[i];
+    return mittel == null || fein == null ? mittel : (mittel + fein) / 2;
   };
 
   /* Ortskorrektur wie in der App: je Tageszeit-Block der mittlere Fehler
@@ -156,10 +164,11 @@ export async function pruefeOrt(lat, lon, tag) {
   };
   const offsIcon = lerne((i) => feld('temperature_2m', 'icon_d2')[i]);
   const offsMittel = lerne(tempMittelBei, true);
+  const offsApp = lerne(tempAppBei);
   /* Korrigiert die App an diesem Ort überhaupt? Nur wenn die Station, aus
      der sie lernt, am Ort steht — sonst zeigt sie den reinen Mittelweg. */
   const lernStation = [...lernQuellen].sort((a, b) => b[1] - a[1])[0]?.[0] || null;
-  const appKorrigiert = !!offsMittel && !leser.fern(lernStation);
+  const appKorrigiert = !!offsApp && !leser.fern(lernStation);
 
   const tempFehler = [], tempFehlerMittel = [];
   const tempFehlerKorr = [], tempFehlerMittelKorr = [], tempFehlerApp = [];
@@ -198,7 +207,7 @@ export async function pruefeOrt(lat, lon, tag) {
         tempFehlerMittel.push(Math.abs(mittel - wahr));
         if (offsMittel) tempFehlerMittelKorr.push(Math.abs(mittel - offsMittel[b] - wahr));
         // Was die App wirklich zeigt: korrigiert nur mit Station am Ort
-        tempFehlerApp.push(Math.abs(mittel - (appKorrigiert ? offsMittel[b] : 0) - wahr));
+        tempFehlerApp.push(Math.abs(tempAppBei(i) - (appKorrigiert ? offsApp[b] : 0) - wahr));
       }
 
       const vorhergesagt = feld('precipitation', 'icon_d2')[i];

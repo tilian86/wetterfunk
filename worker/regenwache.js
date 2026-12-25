@@ -299,7 +299,13 @@ export async function regenPruefen(env) {
              regnet bis etwa …", nicht „vorbei" — wie oft „Von oben kommt
              nichts mehr" hinausging, ließ sich bisher nicht nachzählen. */
           if (['start', 'ende', 'haelt', 'vorbei'].includes(meldung.art)) {
-            merke(ortKey, 'meldung', { typ: meldung.art });
+            /* Seit dem 25.12.2026 mit angekündigtem Beginn und Quelle: Am
+               Heiligabend kamen vier Ankündigungen (20:21 bis 21:36) für einen
+               Regen, der um 22:06 Uhr begann. Ob Modell oder Radar den Beginn
+               vor sich herschob, stand nirgends. */
+            merke(ortKey, 'meldung', { typ: meldung.art,
+              ...(meldung.art === 'start'
+                ? { ab: meldung.merker?.start, q: regenlage?.quelle || 'modell' } : {}) });
           }
         }
         await env.WF_PUSH.put(eintragMeta.name, JSON.stringify(eintrag));
