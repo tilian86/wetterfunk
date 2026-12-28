@@ -144,6 +144,21 @@ test('entscheide', async () => {
   for (const l of lagen) for (const g of gemeldet) {
     schnapp.entscheide.push(entscheide(structuredClone(l), structuredClone(g)));
   }
+
+  /* 28.12.2026: „Von oben kommt nichts mehr · Trocken" ging hinaus, während es
+     laut Radar weiter nieselte. Der Hauch ändert den Text — und nur den. */
+  const vorbei = (radarJetzt, extra = {}) => entscheide({ laeuft: null, naechste: null, radarJetzt, ...extra },
+    { gemeldet: { regnete: true, leicht: false } });
+  assert.equal(vorbei(0.12).titel, 'Der Regen lässt nach');
+  assert.equal(vorbei(0.12, { naechste: p(60, 90) }).text, 'Es nieselt noch leicht · ab S60 Regen');
+  assert.equal(vorbei(0.05).text, 'Höchstens noch ein paar Tropfen');
+  assert.equal(vorbei(undefined).titel, 'Der Regen ist vorbei');
+  for (const r of [undefined, 0, 0.05, 0.12]) {
+    assert.ok(!/trocken/i.test(JSON.stringify(vorbei(r))), 'verspricht nie „trocken"');
+    assert.equal(vorbei(r).merker.regnete, false);
+    // Ohne vorher gemeldeten Regen bleibt es still, auch wenn es nieselt
+    assert.equal(entscheide({ laeuft: null, naechste: null, radarJetzt: r }, {}), null);
+  }
 });
 
 test('regenLage und radarLage mit festen Netzantworten', async () => {

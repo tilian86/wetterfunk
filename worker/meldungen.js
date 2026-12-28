@@ -225,6 +225,11 @@ export function nachtruheAktiv(eintrag) {
   return h != null && (h >= NACHT_VON || h < NACHT_BIS);
 }
 
+/* Ab diesem Hauch über der eigenen Zelle nieselt es wohl (mm/h) — derselbe
+   Wert wie in der App. Er ändert nur den Text der Entwarnung, nie, ob
+   überhaupt gemeldet wird. */
+const NIESEL_RADAR = 0.06;
+
 /** Aus der Lage und dem zuletzt Gemeldeten ableiten, ob etwas zu sagen ist. */
 
 export function entscheide(lage, eintrag) {
@@ -292,14 +297,23 @@ export function entscheide(lage, eintrag) {
      dann gehört die Entwarnung dazu, sonst wartet man weiter im Trockenen
      auf ein Ende, das längst eingetreten ist. */
   /* Entwarnung nur, wenn vorher wirklich Regen gemeldet wurde. Nach ein
-     paar Tropfen ist „von oben kommt nichts mehr" eine Meldung über nichts. */
+     paar Tropfen ist „es hat aufgehört" eine Meldung über nichts.
+
+     „Trocken" steht hier nicht mehr. Am 28.12.2026 kam um 15:01 Uhr „Von oben
+     kommt nichts mehr · Trocken", während das Radar am Ort noch 0,12 mm/h
+     zeigte — es nieselte weiter. Nachgemessen (werkzeug/messung/
+     niesel_verlauf.py, zwei Tage, 190 Stationen, 1 561 Fälle kurz nach einem
+     Regen): Zeigt das Radar noch einen Hauch ab 0,06 mm/h, ist es draußen zu
+     84 % nass; darunter immer noch zu 37 %. Gleicher Zeitpunkt, keine
+     zusätzliche Meldung — nur der Text stimmt jetzt. */
   if (alt.regnete && !alt.leicht) {
+    const niesel = (lage.radarJetzt ?? 0) >= NIESEL_RADAR;
     return {
       art: 'vorbei',
-      titel: 'Von oben kommt nichts mehr',
-      text: lage.naechste
-        ? `Trocken · ab ${lage.naechste.startUhr} ${lage.naechste.staerke}`
-        : 'Trocken, es kommt nichts nach',
+      titel: niesel ? 'Der Regen lässt nach' : 'Der Regen ist vorbei',
+      text: (niesel ? 'Es nieselt noch leicht' : 'Höchstens noch ein paar Tropfen')
+        + (lage.naechste && !lage.naechste.leicht      // „ein paar Tropfen · ab 17:00 ein paar Tropfen" sagt nichts
+          ? ` · ab ${lage.naechste.startUhr} ${lage.naechste.staerke}` : ''),
       merker: { art: 'vorbei', wann: Date.now(), regnete: false }
     };
   }

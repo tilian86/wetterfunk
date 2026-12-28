@@ -127,6 +127,7 @@ export async function regenPruefen(env) {
               vorposten.set(ortKey, vp);
             }
             if (vp) {
+              lage.radarJetzt = vp.nun;        // nur für den Text der Entwarnung
               merke(ortKey, 'obs', { nass: vp.nun >= RADAR_NASS,
                                      mm: Math.round(vp.nun * 100) / 100 });
               obsErfasst = true;

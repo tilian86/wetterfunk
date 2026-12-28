@@ -108,7 +108,7 @@
    "GET https://wetterfunk.florian-s-thiel.workers.dev/dwdverlauf?lat=52.520&lon=13.400",
    "GET https://wetterfunk.florian-s-thiel.workers.dev/dwdverlauf?lat=53.550&lon=10.000",
    "GET https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json",
-   "POST https://api.sandbox.push.apple.com/3/device/abababababababababababababababababababababababababababababababab {\"aps\":{\"alert\":{\"title\":\"Von oben kommt nichts mehr\",\"body\":\"Trocken, es kommt nichts nach\"},\"sound\":\"default\",\"thread-id\":\"regen\"},\"art\":\"vorbei\"}"
+   "POST https://api.sandbox.push.apple.com/3/device/abababababababababababababababababababababababababababababababab {\"aps\":{\"alert\":{\"title\":\"Der Regen ist vorbei\",\"body\":\"Höchstens noch ein paar Tropfen\"},\"sound\":\"default\",\"thread-id\":\"regen\"},\"art\":\"vorbei\"}"
   ],
   "kv": {
    "abo:a:tuebingen": "{\"abo\":{\"endpoint\":\"https://fcm.googleapis.com/fcm/send/tue\",\"keys\":{\"p256dh\":\"TEST-P256DH\",\"auth\":\"BwcHBwcHBwcHBwcHBwcHBw\"}},\"lat\":48.52,\"lon\":9.06,\"ort\":\"Tübingen\",\"kreis\":\"Kreis Tübingen\",\"tz\":\"Europe/Berlin\",\"zuletzt\":1784116950000,\"warnGemeldet\":[{\"k\":\"1|heftiger starkregen\",\"level\":3,\"wann\":1784116950000}]}",

@@ -301,7 +301,13 @@ export async function handleRadarApi(request, env, ctx, url, origin) {
     /* Bright Sky ZUERST anstoßen, damit die eine Abfrage vorn in der
        Warteschlange steht (sechs Verbindungen je Worker): Hinter den 39
        DWD-Abfragen lief sie am 09.11. in ihre eigene Zeitgrenze. */
-    const ersatzLaeuft = brightSkyVerlauf(lat, lon, schritte, ringBis, RING_KM);
+    /* Dieselbe Abfrage reicht sechs Stunden zurück (28.12.2026): Nur mit dem
+       Rückblick kann die App sagen, seit wann es nieselt, und ein Flackern
+       von einer Pause unterscheiden. Eine Abfrage bleibt es trotzdem. */
+    const zurueck = [];
+    for (let m = -360; m < -10; m += 5) zurueck.push(jetzt + m * 60000);
+    const brightSky = brightSkyVerlauf(lat, lon, [...zurueck, ...schritte], ringBis, RING_KM);
+    const ersatzLaeuft = brightSky.then(v => v && v.filter(x => x.t >= schritte[0]));
     let werte = nurErsatz ? [] : (await Promise.all(schritte.map(holen))).filter(Boolean);
     let quelle = 'DWD RV 1 km';
     if (werte.length < schritte.length) {
@@ -324,8 +330,13 @@ export async function handleRadarApi(request, env, ctx, url, origin) {
     if (werte.length < schritte.length / 2) {
       return json({ error: 'DWD antwortet nicht vollständig' }, 502, origin);
     }
-    const koerper = JSON.stringify({ punkte: werte, einheit: 'mm/h',
-                                     umkreisKm: RING_KM, quelle });
+    /* Der Rückblick ist eine Zugabe: Trödelt Bright Sky noch, wenn der DWD
+       schon fertig ist, geht die Antwort nach zwei Sekunden ohne ihn hinaus. */
+    const frueher = ((await Promise.race([brightSky,
+      new Promise(ok => setTimeout(() => ok(null), 2000))])) || [])
+      .filter(x => x.t < schritte[0]).map(({ t, mm }) => ({ t, mm }));
+    const koerper = JSON.stringify({ punkte: werte, ...(frueher.length ? { frueher } : {}),
+                                     einheit: 'mm/h', umkreisKm: RING_KM, quelle });
     if (!nurErsatz) ctx.waitUntil(env.RADAR_BILDER.put(vKey, koerper));
     return new Response(koerper, {
       headers: { ...cors(origin), 'content-type': 'application/json',

@@ -141,6 +141,18 @@ test('Router-Schnappschuss über alle Routen', async () => {
       }
     } });
 
+  // Rückblick: sechs Stunden vor dem ersten Schritt, die Punkte selbst unverändert
+  await fall('dwdverlauf mit Rückblick', '/dwdverlauf?lat=48.1&lon=9.1',
+    { sonder: (u) => {
+      if (u.hostname !== 'api.brightsky.dev') return undefined;
+      const radar = [];
+      for (let m = -60; m <= 90; m += 5) {
+        radar.push({ timestamp: new Date(takt + m * 60000).toISOString(),
+          precipitation_5: Array.from({ length: 10 }, () => Array(10).fill(m < -30 ? 0 : 1)) });
+      }
+      return Response.json({ latlon_position: { x: 5, y: 5 }, radar });
+    } });
+
   // Textbericht
   await fall('dwdtext Standard', '/dwdtext');
   await fall('dwdtext Region fehlt', '/dwdtext?region=DWXX');
