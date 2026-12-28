@@ -733,6 +733,9 @@ function renderHero() {
     : radarMm >= REGEN.nichts
       ? (radarMm >= 5 ? 65 : radarMm >= 2 ? 63 : 61)
     : nassJetzt ? c.weather_code
+    /* Oben „Bedeckt" und darunter „es nieselt" widerspräche sich. Um den
+       Gefrierpunkt bleibt das Himmelsbild: Es könnte auch Schnee sein. */
+    : punktSatz()?.niesel && c.temperature_2m > 1 ? 51
     : himmelCode(hi);
 
   $('#heroIcon').innerHTML = WX.icon(zeigeCode, c.is_day);
@@ -985,7 +988,9 @@ function renderVerdict() {
     const wieder = bis ? near.find(x => x.t > bis && proStunde(x.mm) >= REGEN.nichts) : null;
     const nachsatz = wieder ? ` Dann ab ${hhmm(wieder.t)} wieder.` : '';
 
-    const kJetzt = regenKlartext(Math.max(jetztStaerke, stundenStaerke(now)));
+    /* Hier steht schon fest, dass etwas fällt. Bei winziger Menge kam sonst das
+       Wort „trocken" heraus: „Trocken gerade. Noch etwa 28 Minuten" (28.12.2026). */
+    const kJetzt = regenKlartext(Math.max(REGEN.nichts, jetztStaerke, stundenStaerke(now)));
     el.innerHTML = `<b>${kJetzt.wort.charAt(0).toUpperCase()}${kJetzt.wort.slice(1)} gerade.</b> ${
       restMin != null
         ? (restMin <= 5 ? `Hört gleich auf.${nachsatz}`
@@ -1007,6 +1012,11 @@ function renderVerdict() {
     return;
   }
 
+  /* Nieselt es nach dem Radar gerade, steht das vorn — und kein Satz darunter
+     darf dann noch „bleibt trocken" sagen (siehe NIESEL_RADAR). */
+  const nieselt = pv?.niesel ? `<b>Gerade ${nieselWort()}.</b> ` : '';
+  const mehr = (mm) => (mm < 0.5 ? 'Etwas mehr' : 'Mehr');
+
   if (wet.length) {
     const first = wet[0];
     const mins = Math.max(0, Math.round((first.t - now) / 60000));
@@ -1022,7 +1032,9 @@ function renderVerdict() {
       summe += x.mm;
     }
     const menge = summe >= 0.1 ? ` <i>${dez(summe)} mm — ${k.rat}.</i>` : '';
-    el.innerHTML = mins <= 5
+    el.innerHTML = nieselt
+      ? `${nieselt}${mehr(staerke)} kommt ${mins <= 5 ? 'gleich' : `gegen ${hhmm(first.t)}`}: ${k.wort}.${menge}`
+      : mins <= 5
       ? `<b>Gleich ${k.wort}.</b>${menge}`
       : `<b>${k.wort.charAt(0).toUpperCase()}${k.wort.slice(1)} in etwa ${mins} Minuten</b>
          (gegen ${hhmm(first.t)}).${menge}`;
@@ -1102,7 +1114,10 @@ function renderVerdict() {
     const was = regenSatzteil(spitze, summe);
     // Nieselt es womöglich schon vorher, wäre „bleibt 10 Std. trocken" zu viel versprochen
     const f = hrs > 1 ? nieselFenster() : null;
-    el.innerHTML = hrs <= 1
+    el.innerHTML = nieselt
+      ? `${nieselt}${mehr(spitze)} kommt ${t <= now ? 'noch in dieser Stunde'
+          : `${hrs > 1 ? 'voraussichtlich erst ' : ''}ab ca. ${hhmm(t)}`}: ${was}. <i>${prob} %.</i>`
+      : hrs <= 1
       ? `<b>Trocken bis etwa ${hhmm(t)}</b>, dann ${was}. <i>${prob} % Wahrscheinlichkeit.</i>`
       : `<b>Bleibt ${hrs} Std. ${f ? 'weitgehend ' : ''}trocken.</b> Ab ca. ${hhmm(t)} ${was}. <i>${prob} %.</i>${
           f ? ` Schon ${f.wann} kann es leicht nieseln (${f.prob} %).` : ''}`;
@@ -1111,6 +1126,12 @@ function renderVerdict() {
   }
 
   const f = nieselFenster();
+  if (nieselt) {
+    el.innerHTML = `${nieselt}Kapuze reicht. Mehr ist in den nächsten 24 Stunden
+      nicht gerechnet${f ? ` (Regenrisiko ${f.prob} %)` : ''}.`;
+    el.dataset.tone = 'later';
+    return;
+  }
   if (f) {
     el.innerHTML = `<b>Wohl trocken — etwas Niesel ist möglich.</b>
       ${f.wann.charAt(0).toUpperCase()}${f.wann.slice(1)} kann es leicht nieseln oder
@@ -2188,6 +2209,24 @@ async function ladePunktVerlauf(lat, lon, nochmal = true) {
   }
 }
 
+/* Niesel: Am 28.12.2026 nieselte es über Tübingen von 11 bis 14 Uhr. Das
+   Radar sah es die ganze Zeit, aber nur mit 0,08 bis 0,14 mm/h — unter der
+   Schwelle für Regen (0,2), und hier stand „trocken". Nachgemessen
+   (werkzeug/messung/niesel_radar.py, zwei Tage, 189 Stationen, Wahrheit =
+   gemeldetes Wetter):
+     Radar ab 0,2 mm/h                             84 % draußen nass
+     Radar in jedem Bild ab 0,06 mm/h              71 bis 74 %
+     Radar ganz leer                                5 %
+   Ein einzelnes Bild genügt nicht (kurzes Flackern), eine höhere Grenze
+   trifft kaum öfter, verpasst aber mehr. Weil jeder vierte Hinweis trocken
+   ausgeht, heißt es „wohl". Nur Anzeige — gemeldet wird Niesel weiterhin nie. */
+const NIESEL_RADAR = 0.06;        // mm/h über der eigenen Zelle
+
+/** Um den Gefrierpunkt kann derselbe Hauch auch Schnee sein — das Radar
+    unterscheidet das nicht. */
+const nieselWort = () => ((data?.current?.temperature_2m ?? 9) <= 1
+  ? 'fällt wohl leichter Niesel oder Schnee' : 'nieselt es wohl leicht');
+
 /** Aus dem Verlauf einen Satz machen: Wann fängt es an, wann hört es auf? */
 function punktSatz() {
   if (!punktVerlauf) return null;
@@ -2240,14 +2279,23 @@ function punktSatz() {
           + `sich in Minuten ändern.` };
   }
 
+  // Ein Hauch, aber in jedem Bild der letzten zwölf Minuten → es nieselt wohl
+  const letzte = bisJetzt(12);
+  const niesel = letzte.length >= 2 && letzte.every(x => x.mm >= NIESEL_RADAR);
+
   const start = p.find(x => x.t > jetzt && eigenNass(x));
-  if (!start) return { regnet: false, text: 'Bei dir bleibt es die nächsten anderthalb Stunden trocken.' };
+  if (!start) return niesel
+    ? { regnet: false, niesel, text: `Bei dir <b>${nieselWort()}</b>. Mehr zeigt das Radar `
+        + 'für die nächsten anderthalb Stunden nicht.' }
+    : { regnet: false, text: 'Bei dir bleibt es die nächsten anderthalb Stunden trocken.' };
   const ende = p.find(x => x.t > start.t && !irgendwoNass(x));
   const spitze = Math.max(...p.filter(x => x.t >= start.t && (!ende || x.t < ende.t))
                             .map(x => Math.max(x.mm, (x.umfeld ?? 0) * 0.6)));
   const kk = regenKlartext(spitze);
-  return { regnet: false, start: start.t, staerke: spitze,
-    text: `Bei dir fängt es gegen <b>${uhr(start.t)}</b> an — in ${inMin(start.t)} Minuten. `
+  return { regnet: false, niesel, start: start.t, staerke: spitze,
+    text: (niesel
+        ? `Bei dir <b>${nieselWort()}</b>. ${spitze < 0.5 ? 'Etwas mehr' : 'Mehr'} kommt gegen <b>${uhr(start.t)}</b>, in ${inMin(start.t)} Minuten. `
+        : `Bei dir fängt es gegen <b>${uhr(start.t)}</b> an — in ${inMin(start.t)} Minuten. `)
         + `${gross(kk.wort)}${kk.rat ? `, ${kk.rat}` : ''}.`
         + (ende ? ` Vorbei gegen <b>${uhr(ende.t)}</b>.` : '') };
 }
@@ -2294,6 +2342,7 @@ function openRegenSheet() {
   const inhalt = $('#regenInhalt');
   if (!inhalt || !data?.hourly) return;
   const now = Date.now();
+  const satz = punktSatz();
   const m = data.minutely_15;
   const h = data.hourly;
 
@@ -2318,7 +2367,9 @@ function openRegenSheet() {
         <span class="rs-tzeile">${bloecke.map(b => `<i></i>`).join('')}</span>
         <span class="rs-tspanne">${hhmm(bloecke[0].t)} – ${hhmm(bloecke[bloecke.length - 1].t)}</span>
       </div>
-      <p class="rs-summe">Durchgehend trocken — von oben kommt nichts.</p>` : `
+      <p class="rs-summe">${satz?.niesel || satz?.regnet || satz?.start || satz?.nahe
+        ? 'Das Rechenmodell sieht hier nichts. Es gilt das Radar oben.'
+        : 'Durchgehend trocken — von oben kommt nichts.'}</p>` : `
       <p class="rs-kopf">Die nächsten zwei Stunden</p>
       <div class="rs-fein">
         ${bloecke.map(b => {
@@ -2401,14 +2452,13 @@ function openRegenSheet() {
     const jetzt = Date.now();
     const p = punktVerlauf.punkte.filter(x => x.t >= jetzt - 6 * 60000);
     const maxMm = Math.max(0.6, ...p.map(x => x.mm));
-    const satz = punktSatz();
     punktTeil = `
       <p class="rs-kopf">Genau bei dir <span class="rs-neu">DWD 1 km</span></p>
       <p class="rs-punktsatz${satz?.regnet ? ' ist-nass' : ''}">${satz?.text || ''}</p>
       <div class="rs-fein rs-punktbild">
         ${p.map((x, k) => {
           const st = regenStufe(x.mm);
-          const hoch = x.mm < 0.2 ? 3 : Math.max(12, (x.mm / maxMm) * 100);
+          const hoch = x.mm < (satz?.niesel ? NIESEL_RADAR : 0.2) ? 3 : Math.max(12, (x.mm / maxMm) * 100);
           const beschriften = k === 0 || new Date(x.t).getMinutes() % 30 === 0;
           return `<span class="rs-saeule">
             <i style="height:${hoch.toFixed(0)}%;background:${st.farbe || 'rgba(255,255,255,.22)'}"></i>
@@ -2420,7 +2470,9 @@ function openRegenSheet() {
         Nicht für die Region, sondern für deinen Punkt.</p>`;
   }
 
-  $('#regenTitel').textContent = tagesSumme < 0.1 ? 'Heute bleibt es trocken' : 'Regen heute';
+  // Was das Radar schon sieht, darf die Überschrift nicht „trocken" nennen
+  $('#regenTitel').textContent = tagesSumme >= 0.1 || satz?.regnet || satz?.start ? 'Regen heute'
+    : satz?.niesel ? 'Heute kaum Regen' : 'Heute bleibt es trocken';
   inhalt.innerHTML = `
     ${punktTeil}
     ${feinTeil}
@@ -7937,7 +7989,9 @@ async function refresh(leise = false) {
   loadDwdText(place.lat, place.lon);
   ladeStationen(place.lat, place.lon);
   ladeRueckblick(place.lat, place.lon);
-  ladePunktVerlauf(place.lat, place.lon).then(() => { if (data?.current) renderVerdict(); });
+  ladePunktVerlauf(place.lat, place.lon).then(() => {
+    if (data?.current) { renderHero(); renderVerdict(); }     // das Kopfbild fragt das Radar auch
+  });
   renderPush();
 
   try {

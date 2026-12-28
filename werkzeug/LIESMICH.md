@@ -39,7 +39,16 @@ python3 regen_phasen.py                 # Regen-Rat und Regenphasen gegen den Re
 python3 ortskorrektur_hoehe.py          # Ortskorrektur aus fremder Station: hilft sie? (--paare: jedes Paar)
 python3 niesel_risiko.py                # „0,0 mm, aber Regenrisiko": wie oft ist es draußen doch nass?
 python3 temperatur_mischung.py --jahr   # Temperatur: Mittelweg, feines Modell oder beide? (--tage3: drei Tage voraus)
+python3 niesel_radar.py zwei            # Radar zeigt nur einen Hauch: ist es draußen nass? (ohne „zwei": letzte sechs Stunden)
 ```
+
+`niesel_radar.py` (28.12.2026) prüft Radarwerte unter der Regen-Schwelle gegen das
+gemeldete Wetter. Zwei Tage, 189 Stationen, 31.700 Meldungen: Radar ab 0,2 mm/h ist
+zu 84 % draußen nass, jedes Bild der letzten zehn Minuten ab 0,06 mm/h zu 71–74 %,
+ganz leeres Radar zu 5 %. Daher `NIESEL_RADAR = 0.06` im Regen-Satz („nieselt es
+wohl leicht"), nur Anzeige, keine Meldung. In sonst trockener Umgebung stimmt der
+Hinweis nur gut jedes zweite Mal, Bewölkung als Zusatzbedingung bessert das nicht.
+Winterwetter — im Sommer noch einmal laufen lassen.
 
 `temperatur_mischung.py` (25.12.2026) prüft die Temperatur-Verfahren an zehn
 Stationen bis 45 km um Tübingen, jede an ihrem eigenen Ort. Zwölf Monate, 82.000

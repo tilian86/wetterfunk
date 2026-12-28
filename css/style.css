@@ -2771,7 +2771,9 @@ body.ar-offen { overflow: hidden; }
 
 /* Viertelstunden als Säulen */
 .rs-fein { display: flex; align-items: flex-end; gap: 4px; height: 72px; }
-.rs-saeule { flex: 1; display: grid; align-content: end; gap: 4px; height: 100%; }
+/* Feste Zeile für den Balken: In einer selbstwachsenden Zeile rechnet sich
+   dessen Prozenthöhe auf null — die Balken waren bis v251 nie zu sehen. */
+.rs-saeule { flex: 1; min-width: 0; display: grid; grid-template-rows: 1fr 11px; gap: 4px; height: 100%; }
 .rs-saeule i { display: block; border-radius: 3px; align-self: end; }
 .rs-saeule em {
   font-style: normal; font-size: 9px; color: var(--ink-faint);
