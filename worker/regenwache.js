@@ -3,10 +3,10 @@
    Aus worker.js hierher verschoben; Schwellen und Abstände unverändert. */
 
 import { aboEintraege, aboIndexVerwerfen } from './abos.js';
-import { entscheide, himmelMelden, ladeWarnungen, nachtruheAktiv, warnungMelden } from './meldungen.js';
+import { entscheide, himmelMelden, ladeWarnungen, nachtruheAktiv, warnungBrauchtHoehe, warnungenMerken, warnungenStill, warnungMelden } from './meldungen.js';
 import { apnsBereit, sendPush } from './push.js';
 import { imRadargebiet, RADAR_AB_RISIKO, RADAR_NAHE, RADAR_NASS, RADAR_PRO_LAUF, radarLage, radarVorposten, radarWert } from './radar-punkt.js';
-import { regenLage } from './regenlage.js';
+import { ortsHoehe, regenLage } from './regenlage.js';
 
 const MIN_ABSTAND    = 20 * 60000;   // Nie öfter als alle 20 Minuten irgendetwas melden
 
@@ -78,6 +78,10 @@ export async function regenPruefen(env) {
     // App-Abo ohne Apple-Schlüssel: zustellen ginge nicht, also gar nicht erst rechnen
     if (eintrag.abo?.apns && !apnsBereit(env)) continue;
     const arten = eintrag.arten || { regen: true, warnungen: true };
+    /* Stille Nachträge am Abo (Warnung verlängert, Ortshöhe gelernt) werden
+       erst am Ende geschrieben — zweimal denselben Schlüssel binnen einer
+       Sekunde lehnt der KV-Speicher ab. */
+    let nachtrag = false;
 
     try {
       let meldung = null;
@@ -88,7 +92,26 @@ export async function regenPruefen(env) {
       /* Amtliche Warnungen haben Vorrang: Ein Unwetter ist wichtiger als die
          Ankündigung von Nieselregen. */
       if (arten.warnungen && warnungen) {
-        meldung = warnungMelden(warnungen, eintrag);
+        /* Manche Warnungen gelten nur oberhalb einer Höhe. Die Ortshöhe wird
+           einmal je Standort geholt und am Abo gemerkt. */
+        let hoehe = null;
+        if (typeof eintrag.lat === 'number' && warnungBrauchtHoehe(warnungen, eintrag)) {
+          // Feiner als ortKey: In Tübingen liegen auf einem Kilometer 150 Höhenmeter
+          const genau = `${eintrag.lat.toFixed(3)},${eintrag.lon.toFixed(3)}`;
+          if (eintrag.hoehe?.o === genau) {
+            hoehe = eintrag.hoehe.m;
+          } else {
+            radarAusgegeben += 1;
+            hoehe = await ortsHoehe(eintrag.lat, eintrag.lon);
+            if (hoehe !== null) { eintrag.hoehe = { o: genau, m: hoehe }; nachtrag = true; }
+          }
+        }
+        meldung = warnungMelden(warnungen, eintrag, hoehe);
+        const still = warnungenStill(warnungen, eintrag, hoehe);
+        if (still.length) {
+          eintrag.warnGemeldet = warnungenMerken(eintrag.warnGemeldet, still);
+          nachtrag = true;
+        }
       }
       /* Himmelstermine vor dem Regen: Ein Sonnenaufgang lässt sich nicht
          nachholen, eine Regenmeldung schon — die gilt für zwei Stunden. */
@@ -277,6 +300,7 @@ export async function regenPruefen(env) {
 
       // 404/410 heißt: Gerät hat das Abo verworfen
       if (status === 404 || status === 410) {
+        nachtrag = false;
         await env.WF_PUSH.delete(eintragMeta.name);
         await aboIndexVerwerfen(env);
         continue;
@@ -288,10 +312,7 @@ export async function regenPruefen(env) {
           /* Je Ereignisart ein Eintrag, der ersetzt wird — sonst wächst die
              Liste bei jeder Aktualisierung und die ältesten fallen heraus,
              worauf dieselbe Warnung wieder als neu gälte. */
-          const gemischt = new Map((eintrag.warnGemeldet || [])
-            .filter(x => x && typeof x === 'object').map(x => [x.k, x]));
-          for (const x of meldung.kennungen) gemischt.set(x.k, x);
-          eintrag.warnGemeldet = [...gemischt.values()].slice(-40);
+          eintrag.warnGemeldet = warnungenMerken(eintrag.warnGemeldet, meldung.kennungen);
         } else if (meldung.art === 'himmel') {
           eintrag.himmelGemeldet = [...(eintrag.himmelGemeldet || []), meldung.merker].slice(-12);
         } else {
@@ -309,10 +330,16 @@ export async function regenPruefen(env) {
                 ? { ab: meldung.merker?.start, q: regenlage?.quelle || 'modell' } : {}) });
           }
         }
+        nachtrag = false;
         await env.WF_PUSH.put(eintragMeta.name, JSON.stringify(eintrag));
       }
     } catch (e) {
       console.log('Prüfung fehlgeschlagen:', eintragMeta.name, e.message);
+    } finally {
+      if (nachtrag) {
+        await env.WF_PUSH.put(eintragMeta.name, JSON.stringify(eintrag))
+          .catch(e => console.log('Nachtrag nicht gespeichert:', e.message));
+      }
     }
   }
 

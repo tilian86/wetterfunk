@@ -47,7 +47,6 @@ const glatt = (s) => String(s || '').toLowerCase()
   .replace(/\b(stadt|kreis|landkreis|und|die|der)\b/g, ' ')
   .replace(/[^a-z0-9]+/g, ' ').trim();
 
-/** Gibt es eine neue Warnung für diesen Ort? */
 /* ── Sonne und Mond ────────────────────────────────────────
    Der Zeitplan läuft alle 15 Minuten. Gemeldet wird deshalb nicht der
    Augenblick selbst, sondern ein kurzer Vorlauf: Wer weiß, dass die Sonne
@@ -127,16 +126,54 @@ export const uhrzeit = (d, tz) => new Intl.DateTimeFormat('de-DE',
 const tagSchluessel = (d, tz) => new Intl.DateTimeFormat('sv-SE',
   { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: tz }).format(d);
 
-export function warnungMelden(daten, eintrag) {
-  const ziele = [glatt(eintrag.ort), glatt(eintrag.kreis)].filter(Boolean);
-  if (!ziele.length) return null;
+/* ── Wann ist eine Warnung neu? ─────────────────────────────
+   Am 1./2. Januar 2027 (Sturmnacht) kamen gut ein Dutzend Warnungen an.
+   Zwei Gründe: Eine Warnung, die einfach weiterlief, ging nach drei Stunden
+   erneut hinaus, und jede Abstufung zählte als eigene Lage — auch beim
+   Nachlassen („orkanartige Böen" → „schwere Sturmböen").
 
+   Jetzt gilt: Eine laufende Warnung kommt einmal. Wieder gemeldet wird nur,
+   wenn es schlimmer wird, wenn eine andere Gefahr dazukommt oder wenn die
+   alte Warnung vorbei war und später eine neue beginnt. Dafür merkt sich
+   der Eintrag je Ereignis, bis wann es gilt (`bis`); verlängert der DWD,
+   wandert diese Zeit still mit. */
+const WARN_RUHE  = 3 * 36e5;     // so lange nach einer Meldung nichts Gleiches oder Schwächeres
+const WARN_LUECKE = 36e5;        // kürzere Lücken gehören noch zur selben Lage
+const WARN_OHNE_ENDE = 6 * 36e5; // nennt der DWD kein Ende, so weit im Voraus denken
+const WARN_NACHTRAG = 30 * 60000; // erst ab dieser Verlängerung neu speichern
+const HOEHE_SPIELRAUM = 50;      // Meter: knapp unter der Grenze zählt noch mit
+
+const istVorab = (w) => String(w.headline || '').toUpperCase().includes('VORABINFORMATION');
+const warnKennung = (w) => `${istVorab(w) ? 'v' : ''}${w.type}|${String(w.event || '').toLowerCase()}`;
+
+/* Die Stufe des DWD ist beim Wind zu grob: Sturmböen und schwere Sturmböen
+   stehen beide auf 3. Ohne Zwischenstufe bliebe die Verschärfung still. */
+const WIND_ZUSCHLAG = [[/extreme/, 0.9], [/orkanartig/, 0], [/orkanb/, 0.5], [/schwere sturmb/, 0.5]];
+function staerke(art, ereignis, level) {
+  const z = art === '1' ? WIND_ZUSCHLAG.find(([m]) => m.test(ereignis)) : null;
+  return (Number(level) || 0) + (z ? z[1] : 0);
+}
+
+/** Gespeicherte Warnungen einheitlich lesen. Einträge von vor dem Umbau haben
+    kein `bis`; für sie gilt wie früher: drei Stunden ab der Meldung. */
+function warnGedaechtnis(eintrag) {
+  return (eintrag.warnGemeldet || []).filter(x => x && typeof x === 'object' && x.k)
+    .map(x => {
+      const [art, ereignis = ''] = String(x.k).split('|');
+      return { ...x, art, ereignis, staerke: staerke(art, ereignis, x.level),
+               bis: x.bis ?? (x.wann || 0) + WARN_RUHE - WARN_LUECKE };
+    });
+}
+
+/** Alle Warnungen, die den Ort des Eintrags betreffen. */
+function warnungenAmOrt(daten, eintrag) {
+  const ziele = [glatt(eintrag.ort), glatt(eintrag.kreis)].filter(Boolean);
+  if (!ziele.length) return [];
   const passt = (regionName) => {
     const r = glatt(regionName);
     if (!r) return false;
     return ziele.some(z => z && (r === z || r.includes(z) || z.includes(r)));
   };
-
   const gefunden = [];
   for (const gruppe of [daten.warnings, daten.vorabInformation]) {
     for (const id in (gruppe || {})) {
@@ -145,41 +182,92 @@ export function warnungMelden(daten, eintrag) {
       }
     }
   }
-  if (!gefunden.length) return null;
+  return gefunden;
+}
 
-  /* Entdoppeln — und zwar nach dem Ereignis, nicht nach der Kennung.
+/** Muss die Höhe des Ortes bekannt sein, um zu entscheiden? */
+export const warnungBrauchtHoehe = (daten, eintrag) =>
+  warnungenAmOrt(daten, eintrag).some(w => w.altitudeStart != null || w.altitudeEnd != null);
 
-     Der Schlüssel enthielt den Beginn der Warnung. Den setzt der DWD bei
-     jeder Aktualisierung neu, und bei einem Gewitter aktualisiert er im
-     Minutentakt: Am 4. August kamen fünf identische Meldungen in einer
-     Stunde, dreimal davon mit demselben Wortlaut und derselben Endzeit.
+/* „Oberhalb 600 m" geht im Neckartal niemanden etwas an. Ist die Höhe
+   unbekannt, wird gemeldet — lieber eine Warnung zu viel. */
+const trifftHoehe = (w, hoehe) => typeof hoehe !== 'number'
+  || ((w.altitudeStart == null || hoehe >= w.altitudeStart - HOEHE_SPIELRAUM)
+      && (w.altitudeEnd == null || hoehe <= w.altitudeEnd + HOEHE_SPIELRAUM));
 
-     Gemeldet wird deshalb je Ereignisart höchstens einmal — es sei denn,
-     die Stufe steigt (aus einer Gewitterwarnung wird eine Unwetterwarnung;
-     das gehört sofort durch) oder es sind drei Stunden vergangen, dann ist
-     es eine neue Lage. Eine verschobene Endzeit allein weckt niemanden. */
-  const RUHE_MS = 3 * 36e5;
+/** Teilt die Warnungen am Ort in `neu` (melden) und `still` (nur mitschreiben). */
+function warnungenSichten(daten, eintrag, hoehe) {
   const jetzt = Date.now();
-  /* Ältere Einträge waren einfache Zeichenketten. Sie werden übergangen —
-     einmalig kommt dadurch eine Meldung mehr, danach greift die neue Sperre. */
-  const alteListe = (eintrag.warnGemeldet || []).filter(x => x && typeof x === 'object');
-  const schon = new Map(alteListe.map(x => [x.k, x]));
+  const gedaechtnis = warnGedaechtnis(eintrag);
+  const liste = warnungenAmOrt(daten, eintrag)
+    .filter(w => trifftHoehe(w, hoehe) && !(w.end && w.end <= jetzt))   // abgelaufen zählt nicht
+    .map(w => {
+      const [art, ereignis] = warnKennung(w).split('|');
+      return { w, art, ereignis, k: warnKennung(w), level: Number(w.level) || 0,
+               staerke: staerke(art, ereignis, w.level),
+               start: Number(w.start) || jetzt,
+               bis: Number(w.end) || jetzt + WARN_OHNE_ENDE };
+    })
+    // Das Stärkste zuerst: Es deckt die schwächeren Stufen gleich mit ab
+    .sort((a, b) => b.staerke - a.staerke || a.start - b.start);
 
-  const schluessel = (w) => `${w.type}|${String(w.event || '').toLowerCase()}`;
-  const gesehen = new Set();
-  const neu = gefunden.filter(w => {
-    const k = schluessel(w);
-    if (gesehen.has(k)) return false;
-    const alt = schon.get(k);
-    const wiederholen = !alt
-      || (Number(w.level) || 0) > (Number(alt.level) || 0)
-      || jetzt - (alt.wann || 0) > RUHE_MS;
-    if (!wiederholen) return false;
-    gesehen.add(k);
-    return true;
-  }).sort((a, b) => (stufeVon(b).dringend ? 1 : 0) - (stufeVon(a).dringend ? 1 : 0));
+  /* Deckt `alt` die Warnung `x` ab? Gleiche Gefahrenart und mindestens so
+     stark. Bei gleicher Stärke muss es dasselbe Ereignis sein — außer bei
+     Gewitter und Wind, wo die Zusätze laufend wechseln. */
+  const deckt = (alt, x) => alt.art === x.art && (alt.staerke > x.staerke
+    || (alt.staerke === x.staerke
+        && (alt.ereignis === x.ereignis || /^v?[01]$/.test(x.art))));
+  const laeuftNoch = (alt, x) => jetzt <= alt.bis + WARN_LUECKE && x.start <= alt.bis + WARN_LUECKE;
 
-  if (!neu.length) return null;
+  const neu = [], still = new Map();
+  for (const x of liste) {
+    const decken = gedaechtnis.filter(alt => deckt(alt, x));
+    if (decken.some(alt => laeuftNoch(alt, x))) {
+      const eigen = gedaechtnis.find(alt => alt.k === x.k);
+      if (!eigen || x.bis > eigen.bis + WARN_NACHTRAG) {
+        const merk = { k: x.k, level: Math.max(x.level, eigen?.level || 0), bis: x.bis,
+                       ...(eigen?.wann ? { wann: eigen.wann } : {}) };
+        still.set(x.k, merk);
+        if (eigen) eigen.bis = x.bis;
+        else gedaechtnis.push({ ...merk, art: x.art, ereignis: x.ereignis, staerke: x.staerke });
+      }
+    } else if (!decken.some(alt => jetzt - (alt.wann || 0) <= WARN_RUHE)) {
+      neu.push(x);
+      const eigen = gedaechtnis.findIndex(alt => alt.k === x.k);
+      if (eigen >= 0) gedaechtnis.splice(eigen, 1);
+      gedaechtnis.push({ k: x.k, level: x.level, wann: jetzt, bis: x.bis,
+                         art: x.art, ereignis: x.ereignis, staerke: x.staerke });
+    }
+  }
+  return { neu, still: [...still.values()] };
+}
+
+/** Was ohne Meldung mitzuschreiben ist: verlängerte und schwächere Warnungen
+    einer Lage, die schon gemeldet wurde. */
+export function warnungenStill(daten, eintrag, hoehe = null) {
+  const { neu, still } = warnungenSichten(daten, eintrag, hoehe);
+  const offen = new Set(neu.map(x => x.art));
+  /* Hängt etwas an einer noch nicht verschickten Meldung, wartet es auf sie:
+     Sonst gälte nach der Nachtruhe als gemeldet, was nie ankam. */
+  return still.filter(x => !offen.has(x.k.split('|')[0]));
+}
+
+/** Merkliste ergänzen: je Ereignis ein Eintrag, höchstens 40. */
+export function warnungenMerken(liste, neue) {
+  const gemischt = new Map((liste || [])
+    .filter(x => x && typeof x === 'object').map(x => [x.k, x]));
+  // Erst löschen, dann setzen: So steht das Jüngste hinten und fällt zuletzt heraus
+  for (const x of neue) { gemischt.delete(x.k); gemischt.set(x.k, x); }
+  return [...gemischt.values()].slice(-40);
+}
+
+/** Gibt es eine neue Warnung für diesen Ort? */
+export function warnungMelden(daten, eintrag, hoehe = null) {
+  const { neu: treffer, still } = warnungenSichten(daten, eintrag, hoehe);
+  if (!treffer.length) return null;
+  // Dringendes nach vorn, darunter bleibt das Stärkste zuerst
+  const neu = treffer.map(x => x.w)
+    .sort((a, b) => (stufeVon(b).dringend ? 1 : 0) - (stufeVon(a).dringend ? 1 : 0));
 
   const w = neu[0];
   const stufe = stufeVon(w);
@@ -197,8 +285,8 @@ export function warnungMelden(daten, eintrag) {
     titel: `${stufe.dringend ? '⚠️ ' : ''}${stufe.wort}: ${ereignis}`,
     text: `${w.regionName}${bis ? `, bis ${bis} Uhr` : ''}.${weitere} ` +
           `${String(w.description || '').slice(0, 150)}`.trim().slice(0, 180),
-    kennungen: neu.map(x => ({ k: `${x.type}|${String(x.event || '').toLowerCase()}`,
-                               level: Number(x.level) || 0, wann: Date.now() }))
+    kennungen: [...still, ...treffer.map(x => (
+      { k: x.k, level: x.level, wann: Date.now(), bis: x.bis }))]
   };
 }
 

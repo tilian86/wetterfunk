@@ -5,6 +5,21 @@
 /* Die Regenlage der nächsten Stunden in einzelne Phasen zerlegt: wann jede
    beginnt, wann sie endet, wie stark und wie viel. Grundlage sind die
    Viertelstundenwerte — feiner geht es bei Open-Meteo nicht. */
+/** Höhe des Ortes in Metern; null, wenn der Dienst nicht antwortet. */
+export async function ortsHoehe(lat, lon) {
+  try {
+    const res = await fetch(
+      `https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lon}`,
+      { cf: { cacheTtl: 30 * 86400, cacheEverything: true } });
+    if (!res.ok) return null;
+    const m = (await res.json())?.elevation?.[0];
+    return typeof m === 'number' && Number.isFinite(m) ? Math.round(m) : null;
+  } catch (e) {
+    console.log('Ortshöhe:', e.message);
+    return null;
+  }
+}
+
 export async function regenLage(lat, lon) {
   const p = new URLSearchParams({
     latitude: String(lat), longitude: String(lon), timezone: 'auto',

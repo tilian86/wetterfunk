@@ -213,7 +213,7 @@ export const DWD_WARNUNGEN = {
   time: 0,
   warnings: {
     '108416000': [{ regionName: 'Kreis Tübingen', headline: 'Amtliche UNWETTERWARNUNG vor HEFTIGEM STARKREGEN',
-      event: 'HEFTIGER STARKREGEN', type: 1, level: 3, start: 0, end: Date.parse('2026-07-15T16:00:00Z'),
+      event: 'HEFTIGER STARKREGEN', type: 1, level: 3, start: 0, end: Date.parse('2026-07-15T20:00:00Z'),
       description: 'Es tritt heftiger Starkregen mit Niederschlagsmengen zwischen 25 l/m² und 40 l/m² pro Stunde auf.' }],
     '111000000': [{ regionName: 'Berlin', headline: 'Amtliche WARNUNG vor STURMBÖEN', event: 'STURMBÖEN', type: 1, level: 2,
       start: 0, end: null, description: 'Es treten Sturmböen auf.' }],

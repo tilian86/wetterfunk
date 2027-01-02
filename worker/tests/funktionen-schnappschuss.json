@@ -142,12 +142,13 @@
    "art": "warnung",
    "dringend": true,
    "titel": "⚠️ Unwetterwarnung: Heftiger Starkregen",
-   "text": "Kreis Tübingen, bis 18:00 Uhr. Es tritt heftiger Starkregen mit Niederschlagsmengen zwischen 25 l/m² und 40 l/m² pro Stunde auf.",
+   "text": "Kreis Tübingen, bis 22:00 Uhr. Es tritt heftiger Starkregen mit Niederschlagsmengen zwischen 25 l/m² und 40 l/m² pro Stunde auf.",
    "kennungen": [
     {
      "k": "1|heftiger starkregen",
      "level": 3,
-     "wann": 1784116950000
+     "wann": 1784116950000,
+     "bis": 1784145600000
     }
    ]
   },
@@ -160,7 +161,8 @@
     {
      "k": "1|sturmböen",
      "level": 2,
-     "wann": 1784116950000
+     "wann": 1784116950000,
+     "bis": 1784138550000
     }
    ]
   },
@@ -170,12 +172,13 @@
    "art": "warnung",
    "dringend": true,
    "titel": "⚠️ Unwetterwarnung: Heftiger Starkregen",
-   "text": "Kreis Tübingen, bis 18:00 Uhr. Es tritt heftiger Starkregen mit Niederschlagsmengen zwischen 25 l/m² und 40 l/m² pro Stunde auf.",
+   "text": "Kreis Tübingen, bis 22:00 Uhr. Es tritt heftiger Starkregen mit Niederschlagsmengen zwischen 25 l/m² und 40 l/m² pro Stunde auf.",
    "kennungen": [
     {
      "k": "1|heftiger starkregen",
      "level": 3,
-     "wann": 1784116950000
+     "wann": 1784116950000,
+     "bis": 1784145600000
     }
    ]
   },
@@ -183,12 +186,13 @@
    "art": "warnung",
    "dringend": true,
    "titel": "⚠️ Unwetterwarnung: Heftiger Starkregen",
-   "text": "Kreis Tübingen, bis 18:00 Uhr. Es tritt heftiger Starkregen mit Niederschlagsmengen zwischen 25 l/m² und 40 l/m² pro Stunde auf.",
+   "text": "Kreis Tübingen, bis 22:00 Uhr. Es tritt heftiger Starkregen mit Niederschlagsmengen zwischen 25 l/m² und 40 l/m² pro Stunde auf.",
    "kennungen": [
     {
      "k": "1|heftiger starkregen",
      "level": 3,
-     "wann": 1784116950000
+     "wann": 1784116950000,
+     "bis": 1784145600000
     }
    ]
   }

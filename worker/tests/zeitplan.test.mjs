@@ -86,3 +86,32 @@ test('Zeitplan-Schnappschuss', async () => {
     assert.deepEqual(ergebnisse[k], vorhanden[k], 'Abweichung bei: ' + k);
   }
 });
+
+/* Laufende Warnungen über mehrere Durchgänge: Gezählt werden die Meldungen an
+   das Gerät, die Höhenabfragen und die Schreibvorgänge am Abo. */
+test('Wache: laufende Warnung einmal, Höhenlage still, Höhe nur einmal geholt', async () => {
+  const warnung = (mehr) => ({ regionName: 'Kreis Tübingen', headline: 'Amtliche WARNUNG vor GLÄTTE', event: 'GLÄTTE',
+    type: 6, level: 2, start: ZEIT - 3600e3, end: ZEIT + 5 * 3600e3, description: 'Es wird glatt.', ...mehr });
+  const env = envNachbau({ schluessel, kv: { 'abo:a:tuebingen': { ...ABOS()['abo:a:tuebingen'], arten: { regen: false, warnungen: true } } } });
+  let schreiben = 0;
+  const put = env.WF_PUSH.put.bind(env.WF_PUSH);
+  env.WF_PUSH.put = (k, ...r) => { if (k.startsWith('abo:')) schreiben++; return put(k, ...r); };
+  const gezaehlt = async (min, liste, hoehe = 368) => {
+    schreiben = 0;
+    const r = await lauf('*/5 * * * *', ZEIT + min * 60000, env, (u) => {
+      if (u.hostname === 'www.dwd.de') return new Response('warnWetter.loadWarnings(' + JSON.stringify({ warnings: { a: liste }, vorabInformation: {} }) + ');');
+      if (u.pathname === '/v1/elevation') return hoehe === null ? new Response('', { status: 500 }) : Response.json({ elevation: [hoehe] });
+    });
+    return [r.netz.filter(x => x.startsWith('POST') && x.includes('/tue')).length,
+            r.netz.filter(x => x.includes('/v1/elevation')).length, schreiben];
+  };
+  const hoch = warnung({ event: 'SCHNEEVERWEHUNG', type: 3, level: 3, altitudeStart: 800 });
+
+  assert.deepEqual(await gezaehlt(0, [warnung()]), [1, 0, 1], 'neue Warnung');
+  assert.deepEqual(await gezaehlt(5, [warnung()]), [0, 0, 0], 'läuft weiter');
+  assert.deepEqual(await gezaehlt(200, [warnung()]), [0, 0, 0], 'nach gut drei Stunden immer noch still');
+  assert.deepEqual(await gezaehlt(205, [warnung({ end: ZEIT + 9 * 3600e3 })]), [0, 0, 1], 'verlängert: nur mitschreiben');
+  assert.deepEqual(await gezaehlt(210, [warnung({ end: ZEIT + 9 * 3600e3 }), hoch]), [0, 1, 1], 'Höhenlage: Ortshöhe holen und merken');
+  assert.deepEqual(await gezaehlt(215, [warnung({ end: ZEIT + 9 * 3600e3 }), hoch]), [0, 0, 0], 'Ortshöhe bekannt');
+  assert.deepEqual(await gezaehlt(220, [warnung({ end: ZEIT + 9 * 3600e3, level: 3 }), hoch]), [1, 0, 1], 'schlimmer: melden');
+});
